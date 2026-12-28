@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI로 LINE 스티커 4종 제작·심사 신청 실전기 — 규격, 배경 제거, 5개국 문구, 예상 못한 함정들 | JinuLab</title>
+<meta name="description" content="AI 이미지 도구로 LINE 스티커 4세트(유자 카피바라 1·2탄, 로봇청소기, 치약 튜브)를 만들어 5개국 등록·심사 제출까지 겪은 실전 기록. 370×320 규격, 흰 다이컷, flood-fill 배경 제거, 언어별 글자 수 가중치, AI 표시 의무, 심사 요청 횟수 표시의 함정을 정리했다.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://jinulab.com/posts/line-stickers-ai-real-log/">
+<meta name="theme-color" content="#0f766e">
+<meta name="author" content="이진우 (Jinu)">
+<meta property="og:site_name" content="JinuLab">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI로 LINE 스티커 4종 제작·심사 신청 실전기 — 규격, 배경 제거, 5개국 문구, 예상 못한 함정들 | JinuLab">
+<meta property="og:description" content="AI 이미지 도구로 LINE 스티커 4세트(유자 카피바라 1·2탄, 로봇청소기, 치약 튜브)를 만들어 5개국 등록·심사 제출까지 겪은 실전 기록. 370×320 규격, 흰 다이컷, flood-fill 배경 제거, 언어별 글자 수 가중치, AI 표시 의무, 심사 요청 횟수 표시의 함정을 정리했다.">
+<meta property="og:url" content="https://jinulab.com/posts/line-stickers-ai-real-log/">
+<meta property="og:image" content="https://jinulab.com/assets/images/og-line-stickers.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI로 LINE 스티커 4종 제작·심사 신청 실전기 — 규격, 배경 제거, 5개국 문구, 예상 못한 함정들 | JinuLab">
+<meta name="twitter:description" content="AI 이미지 도구로 LINE 스티커 4세트(유자 카피바라 1·2탄, 로봇청소기, 치약 튜브)를 만들어 5개국 등록·심사 제출까지 겪은 실전 기록. 370×320 규격, 흰 다이컷, flood-fill 배경 제거, 언어별 글자 수 가중치, AI 표시 의무, 심사 요청 횟수 표시의 함정을 정리했다.">
+<meta name="twitter:image" content="https://jinulab.com/assets/images/og-line-stickers.jpg">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="apple-touch-icon" href="../../assets/images/apple-touch-icon.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<meta property="article:published_time" content="2026-12-27T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-28T09:00:00+09:00">
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "AI로 LINE 스티커 4종 제작·심사 신청 실전기 — 규격, 배경 제거, 5개국 문구, 예상 못한 함정들",
+ "description": "AI 이미지 도구로 LINE 스티커 4세트(유자 카피바라 1·2탄, 로봇청소기, 치약 튜브)를 만들어 5개국 등록·심사 제출까지 겪은 실전 기록. 370×320 규격, 흰 다이컷, flood-fill 배경 제거, 언어별 글자 수 가중치, AI 표시 의무, 심사 요청 횟수 표시의 함정을 정리했다.",
+ "image": [
+  "https://jinulab.com/assets/images/og-line-stickers.jpg"
+ ],
+ "url": "https://jinulab.com/posts/line-stickers-ai-real-log/",
+ "mainEntityOfPage": {
+  "@type": "WebPage",
+  "@id": "https://jinulab.com/posts/line-stickers-ai-real-log/"
+ },
+ "datePublished": "2026-12-27T09:00:00+09:00",
+ "dateModified": "2026-12-28T09:00:00+09:00",
+ "inLanguage": "ko",
+ "articleSection": "LINE 스티커",
+ "wordCount": 6864,
+ "author": {
+  "@type": "Person",
+  "name": "이진우",
+  "alternateName": "Jinu",
+  "url": "https://jinulab.com/about/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JinuLab",
+  "url": "https://jinulab.com/",
+  "logo": {
+   "@type": "ImageObject",
+   "url": "https://jinulab.com/assets/images/icon-512.png"
+  }
+ }
+}</script>
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "홈",
+   "item": "https://jinulab.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "LINE 스티커",
+   "item": "https://jinulab.com/#cat-line"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "AI로 LINE 스티커 4종 제작·심사 신청 실전기 — 규격, 배경 제거, 5개국 문구, 예상 못한 함정들",
+   "item": "https://jinulab.com/posts/line-stickers-ai-real-log/"
+  }
+ ]
+}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 바로가기</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../" aria-label="JinuLab 홈"><span class="brand-mark" aria-hidden="true">J</span><span><span class="brand-name">JinuLab</span><span class="brand-sub">by Jinu · 직접 해 본 것만 기록</span></span></a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <ul><li><a href="../../">홈</a></li><li><a href="../../about/">소개</a></li><li><a href="../../privacy/">개인정보처리방침</a></li><li><a href="../../contact/">문의</a></li></ul>
+    </nav>
+  </div>
+</header>
+<article>
+  <header class="post-header">
+    <nav class="breadcrumb" aria-label="위치">
+      <ol>
+        <li><a href="../../">홈</a></li>
+        <li><a href="../../#cat-line">LINE 스티커</a></li>
+        <li aria-current="page">AI로 LINE 스티커 4종 제작·심사 신청 실전기</li>
+      </ol>
+    </nav>
+    <p class="post-meta" style="margin-bottom:12px;"><span class="badge">LINE 스티커</span></p>
+    <h1>AI로 LINE 스티커 4종 제작·심사 신청 실전기 — 규격, 배경 제거, 5개국 문구, 예상 못한 함정들</h1>
+    <p class="post-meta">
+      <span>글 이진우</span>
+      <time datetime="2026-12-27">2026. 12. 27</time>
+      <span>수정 <time datetime="2026-12-28">2026. 12. 28</time></span>
+      <span>약 16분 읽기</span>
+    </p>
+  </header>
+
+  <div class="post-main">
+    <figure class="post-hero"><img src="../../assets/images/yuzu-capybara-preview.webp" width="1200" height="564" alt="유자 카피바라 LINE 스티커 8종을 어두운 배경(#1B1B1D)과 밝은 배경(#EDF0F5) 위에 나란히 놓은 미리보기 시트" decoding="async" fetchpriority="high"><figcaption>1탄 유자 카피바라 8종 — 다크모드(#1B1B1D)와 라이트모드(#EDF0F5)에서 흰색 다이컷 두께를 확인한 미리보기.</figcaption></figure>
+    <aside class="ad-slot" aria-hidden="true" data-ad-position="article-top"><!-- AdSense 광고 단위 자리 (article-top). 애드센스 승인 후 이 주석을 지우고 광고 코드를 넣습니다. --></aside>
+    <nav class="toc" aria-label="목차"><p class="toc-title">목차</p><ol><li><a href="#sec-1">4세트를 만들며 남은 것들</a></li><li><a href="#sec-2">LINE 정적 스티커 규격 한눈에 보기</a></li><li><a href="#sec-3">AI로 만든 스티커도 팔 수 있다 — 단, ‘AI was used’ 표시 의무</a></li><li><a href="#sec-4">다크모드에서 안 묻히게: 흰색 다이컷 4px의 역할</a></li><li><a href="#sec-5">배경 제거에서 눈·줄무늬·뚜껑이 뚫리지 않게</a><ol><li><a href="#sec-5-1">규격 자동 점검 스크립트</a></li></ol></li><li><a href="#sec-6">글자 없는 그림 전용 전략 — 5개국을 한 번에</a><ol><li><a href="#sec-6-1">문구는 영어가 기본, 나머지는 추가 언어</a></li></ol></li><li><a href="#sec-7">6개 언어 글자 수 가중치: ASCII는 1자, 그 외는 2자</a></li><li><a href="#sec-8">예상 못 한 함정들: 심사 요청 횟수 표시와 ‘Start sales manually’</a><ol><li><a href="#sec-8-1">① ‘Requests Remaining Today: 0/3’은 “남은 횟수 0”이 아니었다</a></li><li><a href="#sec-8-2">② Start sales manually — 승인돼도 자동으로 판매가 시작되지 않는다</a></li></ol></li><li><a href="#sec-9">제출 전 최종 체크리스트</a></li><li><a href="#sec-10">아직 심사 대기 중입니다</a><ol><li><a href="#sec-10-1">참고한 공식 문서</a></li></ol></li></ol></nav>
+    <div class="post-body">
+<div class="summary">
+  <span class="summary-title">한눈에 요약</span>
+  <ul>
+    <li>AI 이미지 도구로 만든 LINE 스티커도 <strong>판매할 수 있다.</strong> 다만 판매 정보 화면의 <strong>‘AI was used’ 표시는 필수</strong>다.</li>
+    <li>정적 스티커는 8·16·24·32·40장 단위, 개별 이미지는 <strong>최대 370×320px</strong>의 투명 PNG. 대표 240×240, 탭 96×74, 사방 약 10px 여백이 기본이다.</li>
+    <li>글자 없는 표정 8종이면 <strong>한 번의 심사로 한국·일본·대만·태국·인도네시아 5개국</strong>에 동시에 등록할 수 있다.</li>
+    <li>문구는 6개 언어로 넣어야 하는데, 아시아 문자는 <strong>1자 = 2자</strong>로 계산돼 생각보다 금방 한도가 찬다.</li>
+    <li>2026년 12월 26일부터 28일까지 <strong>4세트</strong>(유자 카피바라 1·2탄, 문턱에 낀 로봇청소기, 끝까지 쥐어짜는 치약 튜브)를 만들었고, 4세트 모두 심사 대기 중이다. 승인·판매 결과는 아직 없다.</li>
+  </ul>
+</div>
+
+<p>AI 그림 도구로 캐릭터를 하나 만들고 나면, 자연스럽게 다음 질문이 따라옵니다. “이걸 진짜 스티커로 팔 수 있을까?” 결론부터 말하면 <strong>가능합니다.</strong> 다만 규격, AI 사용 표시, 정산 계정, 그리고 화면 곳곳에 숨어 있는 작은 함정들을 하나씩 통과해야 합니다.</p>
+
+<p>이 글은 2026년 12월 26일부터 28일까지 사흘 동안 LINE 크리에이터스 마켓에 스티커 4세트를 만들고 등록하며 실제로 확인한 내용만 정리한 기록입니다. 아직 심사가 끝나지 않았으므로 판매 수익이나 후기 같은 이야기는 없습니다. 대신 “처음 도전하는 사람이 어디서 헛걸음하기 쉬운지”에 초점을 맞췄습니다.</p>
+
+<h2 id="sec-1">4세트를 만들며 남은 것들</h2>
+
+<p>시작은 가벼웠습니다. AI 이미지 도구로 캐릭터 샘플 세 개를 뽑아 비교한 뒤, 머리 위에 유자를 얹은 카피바라를 첫 캐릭터로 골랐습니다. 그리고 8가지 표정으로 한 세트를 만들었습니다. 한 세트를 끝내고 나니 다음 세트를 만드는 속도가 붙었고, 사흘 사이에 네 세트가 만들어졌습니다.</p>
+
+<div class="table-wrap">
+<div class="table-wrap"><table>
+  <caption>2026-12-28 기준 제작·등록 현황. 4세트 모두 ‘Waiting for Review’ 상태다.</caption>
+  <thead>
+    <tr><th>세트</th><th>Item ID</th><th>콘셉트</th><th>상태</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1탄 · 유자 카피바라의 하루</td>
+      <td><code>50660073</code></td>
+      <td>평화 OK, 인사, 감사, 하트, 울음, 깜짝, 삐침, 꿀잠 — 일상 감정 8종</td>
+      <td>12월 27일 00시 10분 심사 제출 · 심사 대기</td>
+    </tr>
+    <tr>
+      <td>2탄 · 직장인 유자 카피바라</td>
+      <td><code>50686235</code></td>
+      <td>네이비 넥타이를 맨 카피바라 — 모닝커피, 열일, 야근, 멘붕, 박수, 급여일, 칼퇴, 회식 8종</td>
+      <td>12월 27일 12시 49분 심사 제출 · 심사 대기</td>
+    </tr>
+    <tr>
+      <td>3탄 · 문턱에 낀 로봇청소기</td>
+      <td><code>50698173</code></td>
+      <td>문턱에 낌, 졸며 충전, 양말에 삐침, 청소 완료, 터보 질주, 머리 쿵, 먼지통 비워줘, 뒤집혀 방전 8종</td>
+      <td>12월 27일 오후 1시 무렵 심사 제출 · 심사 대기</td>
+    </tr>
+    <tr>
+      <td>4탄 · 끝까지 쥐어짜는 치약 튜브</td>
+      <td><code>50744543</code></td>
+      <td>쥐어짜기, 컨디션 최고, 뚜껑 상실, 납작 기절, 상쾌한 완료, 억울 눈물, 빨래집게 파이팅, 수고했어 고마워 8종</td>
+      <td>12월 28일 22시 37분 심사 제출 · 심사 대기</td>
+    </tr>
+  </tbody>
+</table></div>
+</div>
+
+<p>네 세트 모두 정적(움직이지 않는) 스티커 8종 세트입니다. 1·2탄은 동물 캐릭터, 3탄은 가전 의인화, 4탄은 사물 의인화라서 카테고리도 1탄은 Character <code>Animal</code>, 3·4탄은 <code>Other</code>로 골랐습니다. Style은 네 세트 모두 <code>Cute</code>입니다.</p>
+
+<h2 id="sec-2">LINE 정적 스티커 규격 한눈에 보기</h2>
+
+<p>규격표는 공식 가이드라인(<code>creator.line.me/en/guideline/sticker/</code>)에 모두 나와 있습니다. 문제는 “표를 읽고 만들면 끝”이 아니라, 실제 파일을 만들 때 하나씩 걸린다는 점입니다. 제가 세트를 만들며 실제로 확인한 값을 그대로 정리했습니다.</p>
+
+<div class="table-wrap">
+<div class="table-wrap"><table>
+  <thead>
+    <tr><th>항목</th><th>규격</th><th>실무 체크 포인트</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>스티커 장수</td><td>8 · 16 · 24 · 32 · 40장 중 선택</td><td>처음엔 8장 세트가 제작·심사 부담이 가장 적다</td></tr>
+    <tr><td>개별 스티커</td><td><strong>최대 370 × 320px</strong></td><td>가로·세로 모두 <strong>짝수 픽셀</strong>이어야 한다</td></tr>
+    <tr><td>대표 이미지(main)</td><td>240 × 240px</td><td>스토어·미리보기의 대표 얼굴</td></tr>
+    <tr><td>채팅 탭 이미지(tab)</td><td>96 × 74px</td><td>채팅방 스티커 서랍에 보이는 아이콘</td></tr>
+    <tr><td>파일 형식</td><td>PNG (RGB/RGBA), 72dpi 이상</td><td><strong>투명 배경</strong>이어야 한다</td></tr>
+    <tr><td>용량</td><td>장당 1MB 이하, ZIP 60MB 이하</td><td>ZIP 루트에 10개 파일을 평면으로 담는다</td></tr>
+    <tr><td>여백</td><td>사방 약 10px 투명 여백</td><td>잘림·답답함 방지. 알파 기준으로 자동 점검하자</td></tr>
+    <tr><td>제목 / 설명</td><td>40자 / 160자</td><td>아시아 문자·일부 기호는 <strong>1자 = 2자</strong></td></tr>
+    <tr><td>크리에이터 / 저작권</td><td>각 50자</td><td>저작권은 영문 반각만. <code>©</code> 대신 <code>(c)</code>로 쓴다</td></tr>
+  </tbody>
+</table></div>
+</div>
+
+<div class="callout callout-tip">
+  <span class="callout-title">실제 파일 용량은 한도보다 훨씬 작았다</span>
+  <p>제작한 세트를 점검해 보면 8장 모두 370×320px RGBA PNG에 파일당 64~121KB 정도였습니다. ZIP 전체도 598~852KB로, 60MB 한도에 비하면 여유가 아주 큽니다. 용량보다는 <strong>짝수 픽셀·투명 여백·평면 ZIP 구조</strong>에서 실수가 더 잘 납니다.</p>
+</div>
+
+<p>ZIP 구조도 은근히 신경 써야 합니다. 8장 세트라면 <code>01.png</code>부터 <code>08.png</code>까지 8장과 <code>main.png</code>, <code>tab.png</code>를 폴더 없이 ZIP 루트에 바로 담아야 업로드 화면이 한 번에 매칭해 줍니다. 저는 세트마다 파일 10개를 평면으로 담고 <code>testzip()</code> 무결성 검사까지 확인한 뒤 올렸습니다.</p>
+
+<h2 id="sec-3">AI로 만든 스티커도 팔 수 있다 — 단, ‘AI was used’ 표시 의무</h2>
+
+<p>LINE은 생성형 AI로 제작했거나 제작 과정에 AI를 이용한 콘텐츠를 <strong>AI-generated Contents</strong>로 관리합니다. 약관 8.13에 따라 크리에이터가 신고한 AI 사용 사실이 판매 페이지에 표시됩니다. 즉 <strong>AI로 만든 스티커는 판매 금지가 아니지만, 숨기면 안 됩니다.</strong></p>
+
+<div class="table-wrap">
+<div class="table-wrap"><table>
+  <thead>
+    <tr><th>구분</th><th>내용</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>판매 가능 여부</td><td>가능 (AI 생성물 금지 아님)</td></tr>
+    <tr><td>제출 시 의무</td><td>판매 정보(Sales info) 화면의 <code>AI was used</code> 체크박스 체크</td></tr>
+    <tr><td>판매 페이지</td><td>약관 8.13에 따라 AI 사용 표시가 노출됨</td></tr>
+    <tr><td>누락 시</td><td>심사 반려·판매 중지 사유가 될 수 있음</td></tr>
+  </tbody>
+</table></div>
+</div>
+
+<p>제출 화면의 보충 메모(Supplementary Notes)에는 아래처럼 영문 한 줄을 남겨 두었습니다. 이 메모는 심사자가 어떤 과정을 거쳐 만들어진 세트인지 빠르게 이해할 수 있게 돕는 역할도 합니다.</p>
+
+<pre><code>This sticker set was created with the help of generative AI image tools.
+All character designs, poses and layouts are original and reviewed by the creator.</code></pre>
+
+<p>3탄처럼 캐릭터 설명이 중요한 세트는 보충 메모에 캐릭터의 생김새, 8종 포즈가 각각 어떤 장면인지, 이미지 안에 글자·번호·로고가 없다는 점까지 적었습니다. 내용이 길어져도 괜찮습니다. “원본 캐릭터의 어떤 부분을 참고해 어떤 포즈로 만들었는지”가 드러나 있으면 심사자가 판단하기 쉬워집니다.</p>
+
+<p>표시 의무를 지킨다는 전제에서는 심사 기준도 일반 스티커와 같습니다. 채팅에서 바로 쓰기 좋은 표정일 것, 가독성이 좋을 것, 세트 안에서 표정이 서로 겹치지 않을 것. AI로 만들었어도 이 기준 앞에서는 똑같이 심사를 받습니다.</p>
+
+<h2 id="sec-4">다크모드에서 안 묻히게: 흰색 다이컷 4px의 역할</h2>
+
+<p>규격을 맞췄어도 실제 채팅방에 놓이면 느낌이 달라집니다. LINE 채팅방은 다크모드에서 배경이 아주 어두운 회색(<code>#1B1B1D</code>)입니다. 카피바라처럼 갈색·베이지 계열 캐릭터는 어두운 배경 위에서 윤곽이 배경에 묻혀 버립니다.</p>
+
+<p>해결책은 간단했습니다. <strong>캐릭터 실루엣 바깥에 흰색 외곽선을 돌리는 것</strong>입니다. 저는 01~08 스티커와 main에 4px, 작은 tab에 3px 두께의 흰 다이컷 테두리를 합성했습니다. 다크모드에서는 밝은 테두리처럼, 라이트모드에서는 종이 스티커처럼 보여서 어느 모드에서든 형태가 또렷하게 살아납니다.</p>
+
+<figure class="post-figure">
+  <img src="../../assets/images/yuzu-capybara-preview.webp" width="1200" height="564" alt="유자 카피바라 스티커 8종이 어두운 배경과 밝은 배경에 나란히 놓인 비교 시트" loading="lazy" decoding="async">
+  <figcaption>1탄 유자 카피바라 8종 미리보기. 왼쪽이 다크모드(#1B1B1D), 오른쪽이 라이트모드(#EDF0F5). 아래 줄에는 main 1:1과 tab 확대 컷을 함께 배치했다.</figcaption>
+</figure>
+
+<figure class="post-figure">
+  <img src="../../assets/images/office-yuzu-capybara-preview.webp" width="1200" height="564" alt="네이비 넥타이를 맨 직장인 유자 카피바라 스티커 8종의 다크모드·라이트모드 미리보기" loading="lazy" decoding="async">
+  <figcaption>2탄 직장인 유자 카피바라 8종. 넥타이·노트북·머그컵처럼 작은 소품이 늘어날수록 배경 제거와 외곽선 점검이 더 중요해진다.</figcaption>
+</figure>
+
+<p>만들고 나면 꼭 <strong>다크모드(<code>#1B1B1D</code>)와 라이트모드(<code>#EDF0F5</code>) 두 배경에 나란히 놓은 미리보기 시트</strong>를 만들어 확인했습니다. 세트마다 이 시트를 한 장씩 뽑아 두니 “어느 컷이 너무 작거나 흐려 보이는지”, “흰 테두리가 일부만 잘렸는지”를 한눈에 잡을 수 있었습니다.</p>
+
+<div class="callout callout-warn">
+  <span class="callout-title">AI 원본에 있던 회색 다이컷 선은 지워야 한다</span>
+  <p>AI로 “스티커처럼” 그리게 하면 인쇄용 스티커처럼 <strong>얇은 회색 절단선</strong>이 함께 그려지는 경우가 있습니다. 흰 바탕에서는 그럴듯해 보이지만, 그대로 잘라 쓰면 채팅방에서 창백한 회색 테두리로 남습니다. 원본의 회색 선을 제거하고 <strong>흰색 외곽선을 새로 그려</strong> 마감하는 편이 훨씬 깔끔합니다.</p>
+</div>
+
+<h2 id="sec-5">배경 제거에서 눈·줄무늬·뚜껑이 뚫리지 않게</h2>
+
+<p>스티커 제작에서 가장 시간을 많이 쓴 단계는 배경 제거였습니다. 흰 배경을 지우는 것 자체는 어렵지 않지만, 캐릭터 안에 있는 <strong>흰색 부품</strong>까지 같이 뚫리면 곤란합니다. 치약 튜브 세트에는 흰 플라스틱 뚜껑, 흰 줄무늬, 눈 흰자, 이빨이 모두 들어 있었고, 로봇청소기 세트에는 크림색 몸체와 먼지 뭉치, 바닥 그림자가 있었습니다.</p>
+
+<p>제가 쓴 방법은 <strong>이미지 바깥 경계에서 시작하는 flood-fill</strong>입니다. 네 모서리에서부터 허용 오차를 둔 채 연결된 흰색·회색 영역만 지웁니다. 캐릭터의 짙은 갈색 외곽선 안쪽에 있는 흰 줄무늬·눈 흰자·뚜껑은 외곽선에 막혀 있어서 지워지지 않습니다. 여기에 배경과 이어진 접지 그림자 영역을 조금씩 넓혀 가며 함께 제거했습니다.</p>
+
+<div class="callout callout-note">
+  <span class="callout-title">제가 실제로 다시 그린 부분들</span>
+  <p>3탄 로봇청소기에서는 먼지 뭉치·바닥선·유령이 얇고 열린 선으로 그려져 있어 flood-fill이 안쪽까지 새어 들어갔습니다. 그래서 해당 컷들은 <strong>닫힌 외곽선 + 불투명 채움</strong>으로 다시 만들어 배경 제거 시 구멍이 생기지 않게 했습니다. 벽 모서리(06)는 진한 외곽선 블록으로, 뒤집힌 몸 위의 유령(08)은 불투명 채움으로 다시 뽑았습니다.</p>
+</div>
+
+<p>4탄 치약 튜브는 배경 제거 후 <strong>8컷의 내부 투명 구멍(누수)을 전수 검사</strong>했습니다. 결과는 8컷 모두 0개였습니다. 흰 뚜껑·줄무늬·눈 흰자·이빨이 뚫린 컷이 없었다는 뜻입니다. 04번 컷은 오른쪽에 회색 그림자 잔상이 남아 있어 허용 범위를 넓혀 다시 지웠고, 8컷 모두 동일한 배율(약 0.367배)로 축소해 세트 안 캐릭터 크기가 균일하도록 맞췄습니다.</p>
+
+<h3 id="sec-5-1">규격 자동 점검 스크립트</h3>
+
+<p>8장을 손으로 하나하나 확인하면 실수가 생깁니다. Pillow로 짝수 픽셀·투명 여백·용량을 한 번에 점검하면 누락을 막을 수 있습니다. 제가 세트마다 돌린 점검 코드는 이런 모양입니다.</p>
+
+<pre><code>from PIL import Image
+import os
+
+def check_spec(path):
+    im = Image.open(path)
+    w, h = im.size
+    alpha = im.convert("RGBA").split()[3]
+    left, top, right, bottom = alpha.getbbox()
+    margin = (left, top, w - right, h - bottom)
+    ok = (
+        w % 2 == 0 and h % 2 == 0 and
+        w &lt;= 370 and h &lt;= 320 and
+        min(margin) &gt;= 10 and
+        os.path.getsize(path) &lt;= 1024 * 1024
+    )
+    print(path, im.size, im.mode, os.path.getsize(path),
+          "여백", margin, "OK" if ok else "확인 필요")
+
+for name in ["01.png", "02.png", "03.png", "04.png",
+             "05.png", "06.png", "07.png", "08.png"]:
+    check_spec(name)</code></pre>
+
+<p>이 코드에서 <code>alpha.getbbox()</code>는 투명하지 않은 픽셀의 경계 상자를 돌려줍니다. 여기서 뽑은 좌·상·우·하 여백이 모두 10px 이상이어야 합니다. 실제로 1탄 8장은 좌우 51~66px, 상하 11px, 4탄은 상하 10~24px로 모두 통과했습니다. tab 이미지는 10px 여백 조건 대신 캐릭터가 아이콘답게 꽉 차도록 얼굴 클로즈업으로 넣었습니다.</p>
+
+<h2 id="sec-6">글자 없는 그림 전용 전략 — 5개국을 한 번에</h2>
+
+<p>LINE 크리에이터스 마켓은 판매 지역을 전 세계 또는 개별 국가 목록에서 고를 수 있습니다. 저는 LINE 사용률이 높은 다섯 곳만 골랐습니다. 대한민국, 일본, 대만, 태국, 인도네시아입니다.</p>
+
+<div class="table-wrap">
+<div class="table-wrap"><table>
+  <thead>
+    <tr><th>국가</th><th>언어 코드</th><th>메모</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>대한민국</td><td>KO</td><td>국내 스토어 노출</td></tr>
+    <tr><td>일본</td><td>JA</td><td>LINE 최대 시장</td></tr>
+    <tr><td>대만</td><td>ZH-TW</td><td>번체 중국어</td></tr>
+    <tr><td>태국</td><td>TH</td><td>LINE 사용률 높은 시장</td></tr>
+    <tr><td>인도네시아</td><td>ID</td><td>동남아 핵심 시장</td></tr>
+  </tbody>
+</table></div>
+</div>
+
+<p>핵심은 <strong>스티커 안에 글자를 넣지 않는 것</strong>입니다. 한국어 문구를 넣으면 다른 나라에서는 쓸 수 없습니다. 그래서 네 세트 모두 말풍선·텍스트 없이 표정과 동작, 기호(하트·별·땀방울·번개·소용돌이 등)만으로 뜻이 통하도록 만들었습니다. 이렇게 하면 <strong>한 번의 심사 제출로 다섯 나라 스토어에 동시에 노출</strong>됩니다. 나라마다 따로 심사를 받을 필요가 없습니다.</p>
+
+<figure class="post-figure">
+  <img src="../../assets/images/robovac-preview.webp" width="1200" height="607" alt="문턱에 낀 로봇청소기 스티커 8종과 대표·탭 이미지의 다크모드 라이트모드 미리보기" loading="lazy" decoding="async">
+  <figcaption>3탄 문턱에 낀 로봇청소기 8종. 텍스트·숫자 없이 표정과 기호만으로 8가지 상황을 구분했다.</figcaption>
+</figure>
+
+<h3 id="sec-6-1">문구는 영어가 기본, 나머지는 추가 언어</h3>
+
+<p>등록 화면의 기본 언어는 영어이며 반드시 입력해야 합니다. 그다음 <code>Add Language</code>로 한국어·일본어·번체 중국어·태국어·인도네시아어 제목과 설명을 추가합니다. 각 지역 스토어에서는 그 나라 언어로 등록한 제목·설명이 보입니다.</p>
+
+<h2 id="sec-7">6개 언어 글자 수 가중치: ASCII는 1자, 그 외는 2자</h2>
+
+<p>문구를 넣다 보면 가장 많이 걸리는 곳이 글자 수입니다. LINE은 <strong>아시아 언어 문자와 일부 기호를 1자 = 2자로 계산</strong>합니다. 즉 제목 40자는 한글로 쓰면 사실상 20자, 설명 160자는 80자가 한계입니다. 계산 규칙은 간단합니다. ASCII(영문·숫자·기본 기호·공백)는 1, 그 밖의 문자는 2입니다.</p>
+
+<pre><code>def weighted_len(text: str) -&gt; int:
+    return sum(1 if ord(ch) &lt; 0x80 else 2 for ch in text)</code></pre>
+
+<p>4탄 치약 튜브 세트의 실제 문구로 계산해 본 값입니다. 모든 언어가 제목 40자, 설명 160자 안에 들어왔지만 영어와 일본어·태국어·인도네시아어 설명은 한도에 꽤 가깝습니다.</p>
+
+<div class="table-wrap">
+<div class="table-wrap"><table>
+  <caption>4탄 ‘끝까지 쥐어짜는 치약 튜브’ 등록 문구의 가중치 계산 결과.</caption>
+  <thead>
+    <tr><th>언어</th><th>제목 원문 길이</th><th>제목 가중치 (/40)</th><th>설명 원문 길이</th><th>설명 가중치 (/160)</th><th>판정</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>English (기본)</td><td>32</td><td>32</td><td>159</td><td>159</td><td>통과</td></tr>
+    <tr><td>한국어</td><td>16</td><td>28</td><td>91</td><td>150</td><td>통과</td></tr>
+    <tr><td>日本語</td><td>14</td><td>28</td><td>77</td><td>153</td><td>통과</td></tr>
+    <tr><td>繁體中文</td><td>10</td><td>20</td><td>63</td><td>125</td><td>통과</td></tr>
+    <tr><td>ภาษาไทย</td><td>17</td><td>34</td><td>82</td><td>153</td><td>통과</td></tr>
+    <tr><td>Bahasa Indonesia</td><td>32</td><td>32</td><td>153</td><td>153</td><td>통과</td></tr>
+  </tbody>
+</table></div>
+</div>
+
+<div class="callout callout-warn">
+  <span class="callout-title">태국어 제목은 처음에 51/40으로 넘겼다</span>
+  <p>1탄을 준비할 때 태국어 제목을 <code>คาปิบาร่ายูซุ น่ารักทุกวัน</code>으로 잡았는데, 가중치로 계산하니 51자로 40자를 넘었습니다. 짧은 제목으로 줄여 등록 화면에 넣었더니 LINE의 실제 카운터가 <strong>26/40</strong>으로 표시되어 통과했습니다. 언어별로 계산한 값과 등록 화면 카운터가 미묘하게 다를 수 있으니, 최종 확인은 반드시 <strong>등록 화면의 실시간 글자 수 카운터</strong>로 하는 것이 안전합니다.</p>
+</div>
+
+<p>저작권 칸도 주의할 부분입니다. 영문 반각 영숫자만 허용되는 경우가 많아 저작권 기호 <code>©</code> 대신 <code>(c)</code>로 적었습니다. 예를 들어 <code>(c) 2026 Jinu Lee. All Rights Reserved.</code> 같은 형태입니다. 크리에이터 이름은 세트 전체에 공통으로 표시되므로 처음 정할 때 짧고 기억하기 쉬운 이름으로 정하는 편이 좋습니다.</p>
+
+<h2 id="sec-8">예상 못 한 함정들: 심사 요청 횟수 표시와 ‘Start sales manually’</h2>
+
+<p>규격과 문구를 다 맞췄는데도 화면에서 예상과 다른 부분이 있었습니다. 가장 헷갈린 두 가지를 적어 둡니다.</p>
+
+<h3 id="sec-8-1">① ‘Requests Remaining Today: 0/3’은 “남은 횟수 0”이 아니었다</h3>
+
+<p>1탄을 등록하고 나서 페이지에 <code>Requests Remaining Today: 0/3</code>이라고 표시됐습니다. 처음에는 “오늘은 이미 세 번을 써서 더 이상 심사 요청을 못 한다”는 뜻인 줄 알았습니다. 그런데 자정이 지나 페이지 내부 값을 확인해 보니 <strong>오늘 사용한 횟수 0 / 한도 3</strong>이라는 의미였습니다. 즉 0/3은 “아직 안 썼고 세 번 남았다”는 상태였습니다.</p>
+
+<p>실제로 그날 1탄을 제출하자 표시가 <code>1/3</code>이 됐고, 이어서 2탄을 12시 49분, 3탄을 오후 1시 무렵 제출하자 <code>3/3</code>이 됐습니다. 하루에 심사 요청은 세 번까지 가능하고, 다음 날 자정에 다시 0/3으로 돌아옵니다. 0/3을 보고 “못 낸다”고 기다릴 필요가 없었는데, 하루를 놓칠 뻔했습니다. 4탄은 12월 28일 22시 37분에 제출해 표시가 다시 <code>1/3</code>이 됐습니다.</p>
+
+<h3 id="sec-8-2">② Start sales manually — 승인돼도 자동으로 판매가 시작되지 않는다</h3>
+
+<p>판매 설정의 <code>Sales settings</code>가 <strong>Start sales manually</strong>로 되어 있습니다. 이 값은 시작할 때 기본으로 잡혀 있는데, 이대로 두면 심사를 통과해도 스토어에 바로 판매가 시작되지 않습니다. LINE 공식 계정 메시지나 메일로 승인 알림이 온 뒤 <strong>직접 판매 시작 버튼을 눌러야</strong> 스티커 샵과 LINE STORE에 노출됩니다.</p>
+
+<p>저는 일부러 자동 판매 시작으로 바꾸지 않고 이 기본값을 유지했습니다. 승인 직후 스티커·설명을 한 번 더 점검한 다음 판매를 열 수 있기 때문입니다. 반대로 “승인됐는데 왜 안 보이지?” 하고 헤매기 싫다면 승인 알림을 놓치지 않는 것이 중요합니다.</p>
+
+<div class="callout callout-note">
+  <span class="callout-title">그 밖에 기록해 둔 작은 것들</span>
+  <ul>
+    <li><strong>ZIP 업로드 간헐적 400 오류</strong> — 1탄 때 ZIP 업로드가 한 번에 안 통하고 일부 이미지가 누락돼 6장을 개별 재시도했습니다. 2·3탄은 ZIP 한 번으로 20초 안에 성공했습니다. 실패하면 개별 파일로 올리면 됩니다.</li>
+    <li><strong>제출 후 되돌리기</strong> — <code>Revert to Edit</code>로 편집 상태로 돌아갈 수 있지만, 다시 제출하면 검토 순번이 뒤로 밀릴 수 있다고 안내되어 있습니다. 급한 오류가 아니면 제출 후에는 그대로 두는 편이 낫습니다.</li>
+    <li><strong>심사 기간</strong> — 공식 안내는 영업일 기준 약 10일 안팎입니다. 저는 12월 27일 새벽에 1탄을 냈고, 12월 28일 밤 기준으로 아직 네 세트 모두 결과 메일이 오지 않았습니다.</li>
+  </ul>
+</div>
+
+<h2 id="sec-9">제출 전 최종 체크리스트</h2>
+
+<ul class="checklist">
+  <li>기본 언어(English) 제목·설명 입력</li>
+  <li>KO / JA / ZH-TW / TH / ID 5개 언어 추가 후 각 제목·설명 입력 (가중치 2배 계산 확인)</li>
+  <li>Creator Name / Copyright 입력 — 저작권은 영문 반각 <code>(c)</code></li>
+  <li>Style <code>Cute</code>, Character <code>Animal</code> 또는 <code>Other</code> 선택</li>
+  <li>판매 지역 KR · JP · TW · TH · ID 체크</li>
+  <li><strong>AI was used</strong> 체크 + Supplementary Notes 영문 메모</li>
+  <li>PayPal 비즈니스 계정과 정산 정보 연결 확인</li>
+  <li>스티커 8장 + main + tab, ZIP 루트에 평면으로 담겼는지 확인</li>
+  <li>짝수 픽셀·투명 여백 10px 이상·파일당 1MB 이하·ZIP 60MB 이하</li>
+  <li>다크모드·라이트모드 미리보기 시트로 흰 다이컷 두께 확인</li>
+  <li>가격 티어 확인 후 <strong>Request</strong> 버튼으로 심사 요청</li>
+</ul>
+
+<figure class="post-figure">
+  <img src="../../assets/images/toothpaste-preview.webp" width="1200" height="607" alt="끝까지 쥐어짜는 치약 튜브 스티커 8종의 다크모드·라이트모드 미리보기 시트" loading="lazy" decoding="async">
+  <figcaption>4탄 끝까지 쥐어짜는 치약 튜브 8종. 흰 뚜껑·줄무늬·눈 흰자·이빨이 모두 외곽선 안쪽에 있어 배경 제거 후에도 뚫리지 않았다.</figcaption>
+</figure>
+
+<h2 id="sec-10">아직 심사 대기 중입니다</h2>
+
+<p>지금까지 AI로 LINE 스티커 네 세트를 만들어 5개국 등록·심사 요청까지 진행하며 확인한 규격과 함정을 정리했습니다. 글의 마지막 시점(2026년 12월 28일 22시 40분경) 기준으로 1~4탄 모두 심사 대기 상태입니다. <strong>승인 여부와 판매 실적은 아직 없습니다.</strong></p>
+
+<p>그래서 이 글에는 추측성 수익 수치나 자극적인 문구를 넣지 않았습니다. 대신 직접 확인한 공식 규격과 화면 동작만 담았습니다. 심사 결과가 나오고 실제로 판매가 시작되면, 다음 기록에서 승인까지 걸린 기간과 실제로 손에 쥔 것들을 다시 정리하겠습니다.</p>
+
+<h3 id="sec-10-1">참고한 공식 문서</h3>
+<ul class="sources">
+  <li>LINE Creators Market 이용 방법 (한국어): <a href="https://creator.line.me/ko/howto/" rel="noopener" target="_blank">https://creator.line.me/ko/howto/</a></li>
+  <li>LINE Creators Market 스티커 가이드라인 (영문): <a href="https://creator.line.me/en/guideline/sticker/" rel="noopener" target="_blank">https://creator.line.me/en/guideline/sticker/</a></li>
+  <li>LINE Creators Market 약관 8.13 (AI-generated Contents): <a href="https://creator.line.me/en/terms/" rel="noopener" target="_blank">https://creator.line.me/en/terms/</a></li>
+  <li>정산 계정 안내 (해외 크리에이터 PayPal Premier/Business): <a href="https://help2.line.me/creators/ios/?contentId=20005129&amp;lang=en" rel="noopener" target="_blank">https://help2.line.me/creators/ios/?contentId=20005129&amp;lang=en</a></li>
+</ul>
+
+    </div>
+    <aside class="ad-slot" aria-hidden="true" data-ad-position="article-bottom"><!-- AdSense 광고 단위 자리 (article-bottom). 애드센스 승인 후 이 주석을 지우고 광고 코드를 넣습니다. --></aside>
+  </div>
+</article>
+
+<div class="post-footer">
+  <nav class="post-nav" aria-label="이전·다음 글"><a class="prev" href="../github-actions-quota-and-static-blog/"><span class="nav-label">← 이전 글</span><span class="nav-title">GitHub Actions 2,000분 소진 뒤 정리한 정적 블로그 설계</span></a><a class="next" href="../ai-sticker-platforms-comparison/"><span class="nav-label">다음 글 →</span><span class="nav-title">AI 생성 스티커 판매 채널 비교 (2026)</span></a></nav>
+  <div class="post-cta">
+    <p><strong>이 글은 JinuLab의 기록입니다.</strong> 직접 해 보고 확인한 내용만 적습니다. 틀린 부분이나 다른 경험이 있으면 <a href="../../contact/">문의 페이지</a>나 <a href="mailto:plsjjw28@gmail.com">plsjjw28@gmail.com</a>로 알려 주세요.</p>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a class="brand" href="../../" aria-label="JinuLab 홈"><span class="brand-mark" aria-hidden="true">J</span><span><span class="brand-name">JinuLab</span><span class="brand-sub">by Jinu</span></span></a>
+      <p>1인 개발·AI 실험·디지털 창작물을 해 보며 확인한 과정과 규격만 기록하는 개인 블로그입니다.</p>
+    </div>
+    <div class="footer-col">
+      <h2>페이지</h2>
+      <ul>
+        <li><a href="../../">홈</a></li>
+        <li><a href="../../about/">소개</a></li>
+        <li><a href="../../#posts">글 목록</a></li>
+        <li><a href="../../privacy/">개인정보처리방침</a></li>
+        <li><a href="../../contact/">문의</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h2>연결</h2>
+      <ul>
+        <li><a href="mailto:plsjjw28@gmail.com">plsjjw28@gmail.com</a></li>
+        <li><a href="https://github.com/dlwlsdn" rel="noopener" target="_blank">GitHub @dlwlsdn</a></li>
+        <li><a href="https://growup-lee.tistory.com" rel="noopener" target="_blank">티스토리 성장 로그</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2026 JinuLab · 이진우 (Jinu). 직접 확인한 내용만 씁니다.</span>
+    <span>문의: <a href="mailto:plsjjw28@gmail.com">plsjjw28@gmail.com</a></span>
+  </div>
+</footer>
+</body>
+</html>

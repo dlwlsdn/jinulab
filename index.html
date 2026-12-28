@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JinuLab — 1인 개발·AI 실험·디지털 창작물 기록</title>
+<meta name="description" content="1인 개발자 이진우(Jinu)의 기록 공간. AI로 만든 LINE 스티커, 디지털 창작물, GitHub·정적 사이트 운영 과정에서 직접 확인한 규격과 경험만 솔직하게 기록합니다.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://jinulab.com/">
+<meta name="theme-color" content="#0f766e">
+<meta name="author" content="이진우 (Jinu)">
+<meta property="og:site_name" content="JinuLab">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="website">
+<meta property="og:title" content="JinuLab — 1인 개발·AI 실험·디지털 창작물 기록">
+<meta property="og:description" content="1인 개발자 이진우(Jinu)의 기록 공간. AI로 만든 LINE 스티커, 디지털 창작물, GitHub·정적 사이트 운영 과정에서 직접 확인한 규격과 경험만 솔직하게 기록합니다.">
+<meta property="og:url" content="https://jinulab.com/">
+<meta property="og:image" content="https://jinulab.com/assets/images/og-default.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="JinuLab — 1인 개발·AI 실험·디지털 창작물 기록">
+<meta name="twitter:description" content="1인 개발자 이진우(Jinu)의 기록 공간. AI로 만든 LINE 스티커, 디지털 창작물, GitHub·정적 사이트 운영 과정에서 직접 확인한 규격과 경험만 솔직하게 기록합니다.">
+<meta name="twitter:image" content="https://jinulab.com/assets/images/og-default.jpg">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/css/style.css">
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "WebSite",
+ "name": "JinuLab",
+ "url": "https://jinulab.com/",
+ "inLanguage": "ko",
+ "description": "1인 개발자 이진우(Jinu)의 기록 공간. AI로 만든 LINE 스티커, 디지털 창작물, GitHub·정적 사이트 운영 과정에서 직접 확인한 규격과 경험만 솔직하게 기록합니다.",
+ "author": {
+  "@type": "Person",
+  "name": "이진우",
+  "alternateName": "Jinu",
+  "url": "https://jinulab.com/about/"
+ }
+}</script>
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "Blog",
+ "name": "JinuLab",
+ "url": "https://jinulab.com/",
+ "blogPost": [
+  {
+   "@type": "BlogPosting",
+   "headline": "GitHub Actions 무료 2,000분 소진 겪고 정리한 정적 블로그·서브도메인 설계 노트",
+   "url": "https://jinulab.com/posts/github-actions-quota-and-static-blog/",
+   "datePublished": "2026-12-28",
+   "dateModified": "2026-12-28"
+  },
+  {
+   "@type": "BlogPosting",
+   "headline": "AI로 LINE 스티커 4종 제작·심사 신청 실전기 — 규격, 배경 제거, 5개국 문구, 예상 못한 함정들",
+   "url": "https://jinulab.com/posts/line-stickers-ai-real-log/",
+   "datePublished": "2026-12-27",
+   "dateModified": "2026-12-28"
+  },
+  {
+   "@type": "BlogPosting",
+   "headline": "AI 생성 스티커 판매 채널 비교: LINE·미리캔버스·Etsy·국내 플랫폼 정책 총정리 (2026)",
+   "url": "https://jinulab.com/posts/ai-sticker-platforms-comparison/",
+   "datePublished": "2026-12-27",
+   "dateModified": "2026-12-28"
+  },
+  {
+   "@type": "BlogPosting",
+   "headline": "LINE 스티커 정산용 PayPal 개인 → 비즈니스 계정 전환 과정 정리 (개별 판매자 · JPY 설정)",
+   "url": "https://jinulab.com/posts/paypal-business-line-settlement/",
+   "datePublished": "2026-12-26",
+   "dateModified": "2026-12-27"
+  }
+ ]
+}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 바로가기</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="./" aria-label="JinuLab 홈"><span class="brand-mark" aria-hidden="true">J</span><span><span class="brand-name">JinuLab</span><span class="brand-sub">by Jinu · 직접 해 본 것만 기록</span></span></a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <ul><li><a href="./" aria-current="page">홈</a></li><li><a href="about/">소개</a></li><li><a href="privacy/">개인정보처리방침</a></li><li><a href="contact/">문의</a></li></ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <p class="kicker">JinuLab · 1인 개발 · AI 실험 · 디지털 창작물</p>
+    <h1 id="hero-title">직접 해 본 과정과<br><span class="hl">확인된 규격</span>만 기록합니다.</h1>
+    <p class="lede">1인 개발자 이진우(Jinu)의 기록 공간입니다. AI로 만든 LINE 스티커, 디지털 창작물, 그리고 GitHub와 정적 사이트를 굴리는 과정을 있는 그대로 남깁니다.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#posts">최신 글 보기</a>
+      <a class="btn btn-ghost" href="about/">JinuLab 소개</a>
+    </div>
+  </section>
+
+  <div class="home-main">
+    <div class="home-grid">
+      <section id="posts" aria-labelledby="posts-title">
+        <div class="section-head">
+          <h2 id="posts-title">최신 글</h2>
+          <span class="filter-status" id="filter-status" aria-live="polite">전체 4편</span>
+        </div>
+        <nav class="filters" aria-label="카테고리 필터">
+          <a class="filter" href="#cat-all" data-cat="all">전체</a><a class="filter" href="#cat-line" data-cat="line">LINE 스티커</a><a class="filter" href="#cat-channel" data-cat="channel">수익화 채널</a><a class="filter" href="#cat-ops" data-cat="ops">GitHub·운영</a>
+        </nav>
+        <div class="post-list">
+          <article class="post-card" data-cat="ops">
+  <p class="post-meta"><span class="badge badge-ops">GitHub·운영</span><time datetime="2026-12-28">2026. 12. 28</time><span>약 14분 읽기</span></p>
+  <h3><a href="posts/github-actions-quota-and-static-blog/">GitHub Actions 무료 2,000분 소진 겪고 정리한 정적 블로그·서브도메인 설계 노트</a></h3>
+  <p>비공개 저장소 CI가 월 무료 2,000분을 다 쓰자 테스트 잡이 시작조차 못 하고 실패 알림만 쏟아졌다. 한도를 줄이는 설정 정리와, 자체 도메인 + GitHub Pages + Cloudflare Registrar를 고른 이유.</p>
+  <a class="post-more" href="posts/github-actions-quota-and-static-blog/" aria-label="GitHub Actions 2,000분 소진 뒤 정리한 정적 블로그 설계 읽기">글 읽기 →</a>
+</article><article class="post-card" data-cat="line">
+  <p class="post-meta"><span class="badge">LINE 스티커</span><time datetime="2026-12-27">2026. 12. 27</time><span>약 18분 읽기</span></p>
+  <h3><a href="posts/line-stickers-ai-real-log/">AI로 LINE 스티커 4종 제작·심사 신청 실전기 — 규격, 배경 제거, 5개국 문구, 예상 못한 함정들</a></h3>
+  <p>유자 카피바라 1·2탄, 문턱에 낀 로봇청소기, 끝까지 쥐어짜는 치약 튜브까지 4세트를 만들며 부딪힌 규격·배경 제거·문구 가중치·심사 화면의 함정을 그대로 적었다.</p>
+  <a class="post-more" href="posts/line-stickers-ai-real-log/" aria-label="AI로 LINE 스티커 4종 제작·심사 신청 실전기 읽기">글 읽기 →</a>
+</article><article class="post-card" data-cat="channel">
+  <p class="post-meta"><span class="badge badge-channel">수익화 채널</span><time datetime="2026-12-27">2026. 12. 27</time><span>약 14분 읽기</span></p>
+  <h3><a href="posts/ai-sticker-platforms-comparison/">AI 생성 스티커 판매 채널 비교: LINE·미리캔버스·Etsy·국내 플랫폼 정책 총정리 (2026)</a></h3>
+  <p>카카오 이모티콘·크라우드픽은 왜 막혀 있고, LINE·미리캔버스 디자인허브·Etsy는 각각 무엇을 요구하는지. AI 표시 의무부터 입점비·수수료·파일 규격까지 한 표로 정리했다.</p>
+  <a class="post-more" href="posts/ai-sticker-platforms-comparison/" aria-label="AI 생성 스티커 판매 채널 비교 (2026) 읽기">글 읽기 →</a>
+</article><article class="post-card" data-cat="channel">
+  <p class="post-meta"><span class="badge badge-channel">수익화 채널</span><time datetime="2026-12-26">2026. 12. 26</time><span>약 8분 읽기</span></p>
+  <h3><a href="posts/paypal-business-line-settlement/">LINE 스티커 정산용 PayPal 개인 → 비즈니스 계정 전환 과정 정리 (개별 판매자 · JPY 설정)</a></h3>
+  <p>PayPal 개인 계정으로는 LINE 스티커 정산을 받을 수 없다. 개인 계정을 비즈니스 계정으로 바꾸며 고른 항목과 흔들리기 쉬운 설정, 그리고 LINE의 Connect with PayPal 연결 순서.</p>
+  <a class="post-more" href="posts/paypal-business-line-settlement/" aria-label="PayPal 개인 → 비즈니스 전환과 LINE 정산 연결 읽기">글 읽기 →</a>
+</article>
+        </div>
+      </section>
+
+      <aside class="home-side" aria-label="사이트 안내">
+        <div class="side-card">
+          <h3>JinuLab은</h3>
+          <p>1인 개발·AI 실험·디지털 창작물을 하며 실제로 겪은 일과 공식 문서에서 확인한 규격을 기록합니다. 판매 수익이나 후기는 실제로 생겼을 때만 씁니다.</p>
+          <p><a href="about/">소개 페이지 보기 →</a></p>
+        </div>
+        <div class="side-card">
+          <h3>운영 원칙</h3>
+          <ul>
+            <li>직접 해 본 과정만 적습니다.</li>
+            <li>수익·성과는 있는 그대로 씁니다.</li>
+            <li>개인정보·내부 정보는 공개하지 않습니다.</li>
+            <li>AI 도구를 쓴 사실은 숨기지 않습니다.</li>
+          </ul>
+        </div>
+        <div class="side-card">
+          <h3>문의</h3>
+          <p>글 내용 정정이나 협업 제안은 이메일로 보내 주세요.</p>
+          <p><a href="mailto:plsjjw28@gmail.com">plsjjw28@gmail.com</a></p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a class="brand" href="./" aria-label="JinuLab 홈"><span class="brand-mark" aria-hidden="true">J</span><span><span class="brand-name">JinuLab</span><span class="brand-sub">by Jinu</span></span></a>
+      <p>1인 개발·AI 실험·디지털 창작물을 해 보며 확인한 과정과 규격만 기록하는 개인 블로그입니다.</p>
+    </div>
+    <div class="footer-col">
+      <h2>페이지</h2>
+      <ul>
+        <li><a href="./">홈</a></li>
+        <li><a href="about/">소개</a></li>
+        <li><a href="./#posts">글 목록</a></li>
+        <li><a href="privacy/">개인정보처리방침</a></li>
+        <li><a href="contact/">문의</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h2>연결</h2>
+      <ul>
+        <li><a href="mailto:plsjjw28@gmail.com">plsjjw28@gmail.com</a></li>
+        <li><a href="https://github.com/dlwlsdn" rel="noopener" target="_blank">GitHub @dlwlsdn</a></li>
+        <li><a href="https://growup-lee.tistory.com" rel="noopener" target="_blank">티스토리 성장 로그</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2026 JinuLab · 이진우 (Jinu). 직접 확인한 내용만 씁니다.</span>
+    <span>문의: <a href="mailto:plsjjw28@gmail.com">plsjjw28@gmail.com</a></span>
+  </div>
+</footer>
+<script src="assets/js/filter.js" defer></script>
+</body>
+</html>
