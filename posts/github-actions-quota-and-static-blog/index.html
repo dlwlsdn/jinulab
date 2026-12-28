@@ -8,7 +8,7 @@
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://jinulab.com/posts/github-actions-quota-and-static-blog/">
 <meta name="theme-color" content="#0f766e">
-<meta name="author" content="이진우 (Jinu)">
+<meta name="author" content="JinuLab">
 <meta property="og:site_name" content="JinuLab">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:type" content="article">
@@ -48,10 +48,9 @@
  "articleSection": "GitHub·운영",
  "wordCount": 5468,
  "author": {
-  "@type": "Person",
-  "name": "이진우",
-  "alternateName": "Jinu",
-  "url": "https://jinulab.com/about/"
+  "@type": "Organization",
+  "name": "JinuLab",
+  "url": "https://jinulab.com/"
  },
  "publisher": {
   "@type": "Organization",
@@ -92,7 +91,7 @@
 <a class="skip-link" href="#main">본문으로 바로가기</a>
 <header class="site-header">
   <div class="header-inner">
-    <a class="brand" href="../../" aria-label="JinuLab 홈"><span class="brand-mark" aria-hidden="true">J</span><span><span class="brand-name">JinuLab</span><span class="brand-sub">by Jinu · 직접 해 본 것만 기록</span></span></a>
+    <a class="brand" href="../../" aria-label="JinuLab 홈"><span class="brand-mark" aria-hidden="true">J</span><span><span class="brand-name">JinuLab</span><span class="brand-sub">직접 해 본 것만 기록</span></span></a>
     <nav class="site-nav" aria-label="주요 메뉴">
       <ul><li><a href="../../">홈</a></li><li><a href="../../about/">소개</a></li><li><a href="../../privacy/">개인정보처리방침</a></li><li><a href="../../contact/">문의</a></li></ul>
     </nav>
@@ -111,7 +110,7 @@
     <p class="post-meta" style="margin-bottom:12px;"><span class="badge badge-ops">GitHub·운영</span></p>
     <h1>GitHub Actions 무료 2,000분 소진 겪고 정리한 정적 블로그·서브도메인 설계 노트</h1>
     <p class="post-meta">
-      <span>글 이진우</span>
+      <span>글 JinuLab 운영자</span>
       <time datetime="2026-12-28">2026. 12. 28</time>
       
       <span>약 13분 읽기</span>
@@ -267,7 +266,7 @@
 
 <h2 id="sec-4">왜 굳이 자체 루트 도메인인가: *.github.io의 제약</h2>
 
-<p>GitHub Pages는 공짜로 정적 사이트를 띄울 수 있지만, 기본 주소 <code>dlwlsdn.github.io</code>만 쓰면 제약이 있습니다. <code>github.io</code>는 공용 접미사(Public Suffix List)로 등록된 도메인이어서, 내가 <code>dlwlsdn.github.io</code> 아래에 원하는 서브도메인을 만들거나 DNS 레코드를 직접 제어할 수 없습니다. 저장소별 사이트도 <code>dlwlsdn.github.io/저장소이름/</code> 경로에 붙기 때문에, 주소가 길어지고 루트 기준 경로(<code>/assets/...</code>)도 그대로는 쓰기 어렵습니다.</p>
+<p>GitHub Pages는 공짜로 정적 사이트를 띄울 수 있지만, 기본 주소 <code>사용자명.github.io</code>만 쓰면 제약이 있습니다. <code>github.io</code>는 공용 접미사(Public Suffix List)로 등록된 도메인이어서, 내가 <code>사용자명.github.io</code> 아래에 원하는 서브도메인을 만들거나 DNS 레코드를 직접 제어할 수 없습니다. 저장소별 사이트도 <code>사용자명.github.io/저장소이름/</code> 경로에 붙기 때문에, 주소가 길어지고 루트 기준 경로(<code>/assets/...</code>)도 그대로는 쓰기 어렵습니다.</p>
 
 <p>자체 루트 도메인 <strong>jinulab.com</strong>을 사면 이 구조가 바뀝니다. 루트 도메인 하나로 GitHub Pages를 연결해 두고 나면, 그 아래에 <code>blog.jinulab.com</code>, <code>tools.jinulab.com</code>, <code>sticker.jinulab.com</code> 같은 서브도메인을 DNS CNAME만 추가해서 얼마든지 붙일 수 있습니다. 지금은 본체 블로그를 <code>https://jinulab.com/</code>에 두고, 나중에 게임 데모나 도구 페이지가 생기면 서브도메인으로 확장할 계획입니다. 주소도 짧고, 무엇보다 <strong>글이 내 저장소의 HTML 파일로 남아</strong> 플랫폼에 종속되지 않습니다.</p>
 
@@ -286,10 +285,10 @@
   <li>목차·표·팁 박스·체크리스트를 시맨틱 HTML로 직접 작성했습니다. 마크다운 기호가 렌더링되지 않고 그대로 노출되는 일이 없습니다.</li>
   <li>모바일 반응형. 표는 가로 스크롤, 사이드바는 좁은 화면에서 아래로 내려갑니다. 과한 애니메이션은 넣지 않았습니다.</li>
   <li>검색·광고용 기술 파일: 루트에 <code>sitemap.xml</code>, <code>robots.txt</code>, <code>.nojekyll</code>. <code>ads.txt</code>는 아직 애드센스 publisher ID가 없어서 빈 가짜 ID를 넣지 않고, 승인 후 발급받은 pub-ID로 채우도록 README에 적어 두었습니다.</li>
-  <li><strong>CNAME은 DNS 연결 전까지 넣지 않았습니다.</strong> 지금 <code>dlwlsdn.github.io/jinulab/</code> 미리보기가 정상적으로 열려야 하기 때문입니다. 도메인 DNS를 연결할 때 GitHub Pages 설정에서 커스텀 도메인을 저장하면 GitHub이 <code>CNAME</code> 파일을 자동으로 커밋해 줍니다.</li>
+  <li><strong>CNAME은 DNS 연결 전까지 넣지 않았습니다.</strong> 지금 <code>사용자명.github.io/jinulab/</code> 미리보기가 정상적으로 열려야 하기 때문입니다. 도메인 DNS를 연결할 때 GitHub Pages 설정에서 커스텀 도메인을 저장하면 GitHub이 <code>CNAME</code> 파일을 자동으로 커밋해 줍니다.</li>
 </ul>
 
-<p>미리보기 주소는 <code>https://dlwlsdn.github.io/jinulab/</code>이고, 최종 주소는 <code>https://jinulab.com/</code>입니다. 링크는 상대 경로로 작성해 두어서 미리보기(하위 경로)와 커스텀 도메인(루트) 양쪽에서 모두 동작합니다. 정규 URL(canonical)과 sitemap, Open Graph 이미지는 처음부터 <code>https://jinulab.com/...</code> 기준으로 넣었습니다.</p>
+<p>미리보기 주소는 <code>https://사용자명.github.io/jinulab/</code>이고, 최종 주소는 <code>https://jinulab.com/</code>입니다. 링크는 상대 경로로 작성해 두어서 미리보기(하위 경로)와 커스텀 도메인(루트) 양쪽에서 모두 동작합니다. 정규 URL(canonical)과 sitemap, Open Graph 이미지는 처음부터 <code>https://jinulab.com/...</code> 기준으로 넣었습니다.</p>
 
 <h2 id="sec-6">다음 단계: 도메인 연결과 애드센스 신청</h2>
 
@@ -297,7 +296,7 @@
 
 <ol>
   <li>Cloudflare Registrar에서 <code>jinulab.com</code> 등록</li>
-  <li>Cloudflare DNS에 GitHub Pages용 레코드 추가 — <code>A</code> 레코드 4개(<code>185.199.108.153</code>, <code>185.199.109.153</code>, <code>185.199.110.153</code>, <code>185.199.111.153</code>)와 <code>www</code> CNAME(<code>dlwlsdn.github.io</code>). 처음에는 Cloudflare 프록시를 끄고(DNS only) 연결하는 것이 인증서 발급에 덜 헷갈립니다.</li>
+  <li>Cloudflare DNS에 GitHub Pages용 레코드 추가 — <code>A</code> 레코드 4개(<code>185.199.108.153</code>, <code>185.199.109.153</code>, <code>185.199.110.153</code>, <code>185.199.111.153</code>)와 <code>www</code> CNAME(<code>사용자명.github.io</code>). 처음에는 Cloudflare 프록시를 끄고(DNS only) 연결하는 것이 인증서 발급에 덜 헷갈립니다.</li>
   <li>GitHub 저장소 → Settings → Pages → Custom domain에 <code>jinulab.com</code> 입력 후 저장 → GitHub이 CNAME 파일을 커밋</li>
   <li>DNS 확인 후 <strong>Enforce HTTPS</strong> 체크</li>
   <li>Google Search Console에 도메인을 등록하고 <code>sitemap.xml</code> 제출</li>
@@ -333,14 +332,14 @@
 <div class="post-footer">
   <nav class="post-nav" aria-label="이전·다음 글"><a class="next" href="../line-stickers-ai-real-log/"><span class="nav-label">다음 글 →</span><span class="nav-title">AI로 LINE 스티커 4종 제작·심사 신청 실전기</span></a></nav>
   <div class="post-cta">
-    <p><strong>이 글은 JinuLab의 기록입니다.</strong> 직접 해 보고 확인한 내용만 적습니다. 틀린 부분이나 다른 경험이 있으면 <a href="../../contact/">문의 페이지</a>나 <a href="mailto:plsjjw28@gmail.com">plsjjw28@gmail.com</a>로 알려 주세요.</p>
+    <p><strong>이 글은 JinuLab의 기록입니다.</strong> 직접 해 보고 확인한 내용만 적습니다. 틀린 부분이나 다른 경험이 있으면 <a href="../../contact/">문의 페이지</a>나 <a href="mailto:contact@jinulab.com">contact@jinulab.com</a>로 알려 주세요.</p>
   </div>
 </div>
 </main>
 <footer class="site-footer">
   <div class="footer-inner">
     <div class="footer-brand">
-      <a class="brand" href="../../" aria-label="JinuLab 홈"><span class="brand-mark" aria-hidden="true">J</span><span><span class="brand-name">JinuLab</span><span class="brand-sub">by Jinu</span></span></a>
+      <a class="brand" href="../../" aria-label="JinuLab 홈"><span class="brand-mark" aria-hidden="true">J</span><span><span class="brand-name">JinuLab</span><span class="brand-sub">jinulab.com</span></span></a>
       <p>직접 해 본 과정과 확인된 규격만 기록하는 개인 블로그입니다.</p>
     </div>
     <div class="footer-col">
@@ -356,15 +355,13 @@
     <div class="footer-col">
       <h2>연결</h2>
       <ul>
-        <li><a href="mailto:plsjjw28@gmail.com">plsjjw28@gmail.com</a></li>
-        <li><a href="https://github.com/dlwlsdn" rel="noopener" target="_blank">GitHub @dlwlsdn</a></li>
-        <li><a href="https://growup-lee.tistory.com" rel="noopener" target="_blank">티스토리 성장 로그</a></li>
+        <li><a href="mailto:contact@jinulab.com">contact@jinulab.com</a></li>
       </ul>
     </div>
   </div>
   <div class="footer-bottom">
-    <span>&copy; 2026 JinuLab · 이진우 (Jinu). 직접 확인한 내용만 씁니다.</span>
-    <span>문의: <a href="mailto:plsjjw28@gmail.com">plsjjw28@gmail.com</a></span>
+    <span>&copy; 2026 JinuLab. 직접 확인한 내용만 씁니다.</span>
+    <span>문의: <a href="mailto:contact@jinulab.com">contact@jinulab.com</a></span>
   </div>
 </footer>
 </body>

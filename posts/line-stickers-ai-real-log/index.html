@@ -8,7 +8,7 @@
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://jinulab.com/posts/line-stickers-ai-real-log/">
 <meta name="theme-color" content="#0f766e">
-<meta name="author" content="이진우 (Jinu)">
+<meta name="author" content="JinuLab">
 <meta property="og:site_name" content="JinuLab">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:type" content="article">
@@ -46,12 +46,11 @@
  "dateModified": "2026-12-28T09:00:00+09:00",
  "inLanguage": "ko",
  "articleSection": "LINE 스티커",
- "wordCount": 6864,
+ "wordCount": 6871,
  "author": {
-  "@type": "Person",
-  "name": "이진우",
-  "alternateName": "Jinu",
-  "url": "https://jinulab.com/about/"
+  "@type": "Organization",
+  "name": "JinuLab",
+  "url": "https://jinulab.com/"
  },
  "publisher": {
   "@type": "Organization",
@@ -92,7 +91,7 @@
 <a class="skip-link" href="#main">본문으로 바로가기</a>
 <header class="site-header">
   <div class="header-inner">
-    <a class="brand" href="../../" aria-label="JinuLab 홈"><span class="brand-mark" aria-hidden="true">J</span><span><span class="brand-name">JinuLab</span><span class="brand-sub">by Jinu · 직접 해 본 것만 기록</span></span></a>
+    <a class="brand" href="../../" aria-label="JinuLab 홈"><span class="brand-mark" aria-hidden="true">J</span><span><span class="brand-name">JinuLab</span><span class="brand-sub">직접 해 본 것만 기록</span></span></a>
     <nav class="site-nav" aria-label="주요 메뉴">
       <ul><li><a href="../../">홈</a></li><li><a href="../../about/">소개</a></li><li><a href="../../privacy/">개인정보처리방침</a></li><li><a href="../../contact/">문의</a></li></ul>
     </nav>
@@ -111,7 +110,7 @@
     <p class="post-meta" style="margin-bottom:12px;"><span class="badge">LINE 스티커</span></p>
     <h1>AI로 LINE 스티커 4종 제작·심사 신청 실전기 — 규격, 배경 제거, 5개국 문구, 예상 못한 함정들</h1>
     <p class="post-meta">
-      <span>글 이진우</span>
+      <span>글 JinuLab 운영자</span>
       <time datetime="2026-12-27">2026. 12. 27</time>
       <span>수정 <time datetime="2026-12-28">2026. 12. 28</time></span>
       <span>약 16분 읽기</span>
@@ -146,30 +145,30 @@
 <div class="table-wrap"><table>
   <caption>2026-12-28 기준 제작·등록 현황. 4세트 모두 ‘Waiting for Review’ 상태다.</caption>
   <thead>
-    <tr><th>세트</th><th>Item ID</th><th>콘셉트</th><th>상태</th></tr>
+    <tr><th>세트명</th><th>세트 번호</th><th>콘셉트</th><th>상태</th></tr>
   </thead>
   <tbody>
     <tr>
       <td>1탄 · 유자 카피바라의 하루</td>
-      <td><code>50660073</code></td>
+      <td>1탄</td>
       <td>평화 OK, 인사, 감사, 하트, 울음, 깜짝, 삐침, 꿀잠 — 일상 감정 8종</td>
       <td>12월 27일 00시 10분 심사 제출 · 심사 대기</td>
     </tr>
     <tr>
       <td>2탄 · 직장인 유자 카피바라</td>
-      <td><code>50686235</code></td>
+      <td>2탄</td>
       <td>네이비 넥타이를 맨 카피바라 — 모닝커피, 열일, 야근, 멘붕, 박수, 급여일, 칼퇴, 회식 8종</td>
       <td>12월 27일 12시 49분 심사 제출 · 심사 대기</td>
     </tr>
     <tr>
       <td>3탄 · 문턱에 낀 로봇청소기</td>
-      <td><code>50698173</code></td>
+      <td>3탄</td>
       <td>문턱에 낌, 졸며 충전, 양말에 삐침, 청소 완료, 터보 질주, 머리 쿵, 먼지통 비워줘, 뒤집혀 방전 8종</td>
       <td>12월 27일 오후 1시 무렵 심사 제출 · 심사 대기</td>
     </tr>
     <tr>
       <td>4탄 · 끝까지 쥐어짜는 치약 튜브</td>
-      <td><code>50744543</code></td>
+      <td>4탄</td>
       <td>쥐어짜기, 컨디션 최고, 뚜껑 상실, 납작 기절, 상쾌한 완료, 억울 눈물, 빨래집게 파이팅, 수고했어 고마워 8종</td>
       <td>12월 28일 22시 37분 심사 제출 · 심사 대기</td>
     </tr>
@@ -361,7 +360,7 @@ for name in ["01.png", "02.png", "03.png", "04.png",
   <p>1탄을 준비할 때 태국어 제목을 <code>คาปิบาร่ายูซุ น่ารักทุกวัน</code>으로 잡았는데, 가중치로 계산하니 51자로 40자를 넘었습니다. 짧은 제목으로 줄여 등록 화면에 넣었더니 LINE의 실제 카운터가 <strong>26/40</strong>으로 표시되어 통과했습니다. 언어별로 계산한 값과 등록 화면 카운터가 미묘하게 다를 수 있으니, 최종 확인은 반드시 <strong>등록 화면의 실시간 글자 수 카운터</strong>로 하는 것이 안전합니다.</p>
 </div>
 
-<p>저작권 칸도 주의할 부분입니다. 영문 반각 영숫자만 허용되는 경우가 많아 저작권 기호 <code>©</code> 대신 <code>(c)</code>로 적었습니다. 예를 들어 <code>(c) 2026 Jinu Lee. All Rights Reserved.</code> 같은 형태입니다. 크리에이터 이름은 세트 전체에 공통으로 표시되므로 처음 정할 때 짧고 기억하기 쉬운 이름으로 정하는 편이 좋습니다.</p>
+<p>저작권 칸도 주의할 부분입니다. 영문 반각 영숫자만 허용되는 경우가 많아 저작권 기호 <code>©</code> 대신 <code>(c)</code>로 적었습니다. 예를 들어 <code>(c) 2026 JinuLab. All Rights Reserved.</code> 같은 형태입니다. 크리에이터 이름은 세트 전체에 공통으로 표시되므로 처음 정할 때 짧고 기억하기 쉬운 이름으로 정하는 편이 좋습니다.</p>
 
 <h2 id="sec-8">예상 못 한 함정들: 심사 요청 횟수 표시와 ‘Start sales manually’</h2>
 
@@ -431,14 +430,14 @@ for name in ["01.png", "02.png", "03.png", "04.png",
 <div class="post-footer">
   <nav class="post-nav" aria-label="이전·다음 글"><a class="prev" href="../github-actions-quota-and-static-blog/"><span class="nav-label">← 이전 글</span><span class="nav-title">GitHub Actions 2,000분 소진 뒤 정리한 정적 블로그 설계</span></a><a class="next" href="../ai-sticker-platforms-comparison/"><span class="nav-label">다음 글 →</span><span class="nav-title">AI 생성 스티커 판매 채널 비교 (2026)</span></a></nav>
   <div class="post-cta">
-    <p><strong>이 글은 JinuLab의 기록입니다.</strong> 직접 해 보고 확인한 내용만 적습니다. 틀린 부분이나 다른 경험이 있으면 <a href="../../contact/">문의 페이지</a>나 <a href="mailto:plsjjw28@gmail.com">plsjjw28@gmail.com</a>로 알려 주세요.</p>
+    <p><strong>이 글은 JinuLab의 기록입니다.</strong> 직접 해 보고 확인한 내용만 적습니다. 틀린 부분이나 다른 경험이 있으면 <a href="../../contact/">문의 페이지</a>나 <a href="mailto:contact@jinulab.com">contact@jinulab.com</a>로 알려 주세요.</p>
   </div>
 </div>
 </main>
 <footer class="site-footer">
   <div class="footer-inner">
     <div class="footer-brand">
-      <a class="brand" href="../../" aria-label="JinuLab 홈"><span class="brand-mark" aria-hidden="true">J</span><span><span class="brand-name">JinuLab</span><span class="brand-sub">by Jinu</span></span></a>
+      <a class="brand" href="../../" aria-label="JinuLab 홈"><span class="brand-mark" aria-hidden="true">J</span><span><span class="brand-name">JinuLab</span><span class="brand-sub">jinulab.com</span></span></a>
       <p>직접 해 본 과정과 확인된 규격만 기록하는 개인 블로그입니다.</p>
     </div>
     <div class="footer-col">
@@ -454,15 +453,13 @@ for name in ["01.png", "02.png", "03.png", "04.png",
     <div class="footer-col">
       <h2>연결</h2>
       <ul>
-        <li><a href="mailto:plsjjw28@gmail.com">plsjjw28@gmail.com</a></li>
-        <li><a href="https://github.com/dlwlsdn" rel="noopener" target="_blank">GitHub @dlwlsdn</a></li>
-        <li><a href="https://growup-lee.tistory.com" rel="noopener" target="_blank">티스토리 성장 로그</a></li>
+        <li><a href="mailto:contact@jinulab.com">contact@jinulab.com</a></li>
       </ul>
     </div>
   </div>
   <div class="footer-bottom">
-    <span>&copy; 2026 JinuLab · 이진우 (Jinu). 직접 확인한 내용만 씁니다.</span>
-    <span>문의: <a href="mailto:plsjjw28@gmail.com">plsjjw28@gmail.com</a></span>
+    <span>&copy; 2026 JinuLab. 직접 확인한 내용만 씁니다.</span>
+    <span>문의: <a href="mailto:contact@jinulab.com">contact@jinulab.com</a></span>
   </div>
 </footer>
 </body>
