@@ -117,22 +117,22 @@ Cloudflare 대시보드 → `jinulab.com` → **DNS → Records**에서 아래 �
 
 - 필수 페이지 4개(`/`, `/about/`, `/privacy/`, `/contact/`)와 글 4편이 모두 게시되어 있습니다.
 - `privacy` 페이지에 쿠키·제3자 광고(Google AdSense)·맞춤형 광고 거부 방법·문의처가 포함되어 있습니다.
-- `sitemap.xml`, `robots.txt`가 루트에 있습니다.
-- **`ads.txt`는 아직 없습니다.** 애드센스 publisher ID가 없는데 가짜 ID를 넣으면 안 되므로 일부러 비워 두었습니다.
+- `sitemap.xml`, `robots.txt`, `ads.txt`가 루트에 있습니다.
+- 애드센스 publisher ID는 `pub-2130384647476872`입니다. 루트 `ads.txt`와 모든 페이지 `<head>`의 애드센스 스크립트(`ca-pub-2130384647476872`)는 `build.py`가 빌드할 때마다 자동으로 생성합니다.
 
 ### 신청 순서
 
 1. <https://adsense.google.com> → **사이트 → 사이트 추가** → `https://jinulab.com` (도메인 연결·HTTPS 후)
-2. 소유권 확인 코드를 `index.html`의 `<head>`에 임시로 넣거나, AdSense가 안내하는 방법(ads.txt 또는 메타 태그)으로 확인
+2. 소유권 확인 코드: `build.py`의 `ADSENSE_SNIPPET`으로 모든 HTML 페이지 `<head>`에 이미 반영되어 있습니다.
 3. 심사 신청 → 승인 대기 (보통 며칠~2주)
-4. **승인 후 발급된 pub-ID로 `ads.txt` 만들기** — 저장소 루트에 `ads.txt` 파일을 만들고 아래 한 줄을 넣습니다. `pub-` 뒤 숫자는 본인 ID로 바꾸세요.
+4. `ads.txt`: `build.py`의 `ADS_TXT` 값으로 빌드 결과 루트에 자동 생성됩니다.
 
    ```text
-   google.com, pub-################, DIRECT, f08c47fec0942fa0
+   google.com, pub-2130384647476872, DIRECT, f08c47fec0942fa0
    ```
 
 5. 광고 코드 삽입: 각 페이지에서 `<!-- AdSense 광고 단위 자리 (article-top) ... -->` 처럼 주석이 달린 `<aside class="ad-slot">` 안에 AdSense 광고 단위 코드를 넣습니다. 주석을 지우면 `.ad-slot:empty` 규칙이 풀려 광고가 표시됩니다. 광고 단위를 넣지 않은 슬롯은 화면에 보이지 않습니다.
-6. `index.html` 등 모든 페이지 `<head>`에 AdSense 스크립트(`<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-..." crossorigin="anonymous"></script>`)를 추가합니다.
+6. AdSense 스크립트는 `build.py`의 `head_block()`이 모든 페이지 `<head>`에 1회씩 넣습니다 (페이지별 수동 추가 불필요).
 
 ## 6. 검색엔진 등록 (권장)
 
