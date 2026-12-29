@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cloudflare Registrar 도메인 + GitHub Pages + Email Routing 연결 실전 기록 | JinuLab</title>
+<meta name="description" content="Cloudflare Registrar에서 .com 도메인을 연 USD $11.17(갱신 동일)에 등록하고 GitHub Pages A·CNAME 레코드, http·www→https 301 리디렉트, 무료 Email Routing(MX 3·DKIM·SPF 5건)까지 연결한 과정과 주의점을 정리했다.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://jinulab.com/posts/cloudflare-domain-pages-email-routing/">
+<meta name="theme-color" content="#0f766e">
+<meta name="author" content="JinuLab">
+<meta property="og:site_name" content="JinuLab">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Cloudflare Registrar 도메인 + GitHub Pages + Email Routing 연결 실전 기록 | JinuLab">
+<meta property="og:description" content="Cloudflare Registrar에서 .com 도메인을 연 USD $11.17(갱신 동일)에 등록하고 GitHub Pages A·CNAME 레코드, http·www→https 301 리디렉트, 무료 Email Routing(MX 3·DKIM·SPF 5건)까지 연결한 과정과 주의점을 정리했다.">
+<meta property="og:url" content="https://jinulab.com/posts/cloudflare-domain-pages-email-routing/">
+<meta property="og:image" content="https://jinulab.com/assets/images/og-cloudflare-domain.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cloudflare Registrar 도메인 + GitHub Pages + Email Routing 연결 실전 기록 | JinuLab">
+<meta name="twitter:description" content="Cloudflare Registrar에서 .com 도메인을 연 USD $11.17(갱신 동일)에 등록하고 GitHub Pages A·CNAME 레코드, http·www→https 301 리디렉트, 무료 Email Routing(MX 3·DKIM·SPF 5건)까지 연결한 과정과 주의점을 정리했다.">
+<meta name="twitter:image" content="https://jinulab.com/assets/images/og-cloudflare-domain.jpg">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="apple-touch-icon" href="../../assets/images/apple-touch-icon.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<meta name="naver-site-verification" content="b64bfa2629153d8f62842ef6c4289e76cd8fc5f8" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2130384647476872" crossorigin="anonymous"></script>
+<meta property="article:published_time" content="2026-12-29T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-29T09:00:00+09:00">
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "Cloudflare Registrar 도메인 + GitHub Pages + Email Routing 연결 실전 기록",
+ "description": "Cloudflare Registrar에서 .com 도메인을 연 USD $11.17(갱신 동일)에 등록하고 GitHub Pages A·CNAME 레코드, http·www→https 301 리디렉트, 무료 Email Routing(MX 3·DKIM·SPF 5건)까지 연결한 과정과 주의점을 정리했다.",
+ "image": [
+  "https://jinulab.com/assets/images/og-cloudflare-domain.jpg"
+ ],
+ "url": "https://jinulab.com/posts/cloudflare-domain-pages-email-routing/",
+ "mainEntityOfPage": {
+  "@type": "WebPage",
+  "@id": "https://jinulab.com/posts/cloudflare-domain-pages-email-routing/"
+ },
+ "datePublished": "2026-12-29T09:00:00+09:00",
+ "dateModified": "2026-12-29T09:00:00+09:00",
+ "inLanguage": "ko",
+ "articleSection": "GitHub·운영",
+ "wordCount": 6595,
+ "author": {
+  "@type": "Organization",
+  "name": "JinuLab",
+  "url": "https://jinulab.com/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JinuLab",
+  "url": "https://jinulab.com/",
+  "logo": {
+   "@type": "ImageObject",
+   "url": "https://jinulab.com/assets/images/icon-512.png"
+  }
+ }
+}</script>
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "홈",
+   "item": "https://jinulab.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "GitHub·운영",
+   "item": "https://jinulab.com/#cat-ops"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Cloudflare Registrar 도메인 + GitHub Pages + Email Routing 연결 실전 기록",
+   "item": "https://jinulab.com/posts/cloudflare-domain-pages-email-routing/"
+  }
+ ]
+}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 바로가기</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../" aria-label="JinuLab 홈"><span class="brand-mark" aria-hidden="true">J</span><span><span class="brand-name">JinuLab</span><span class="brand-sub">직접 해 본 것만 기록</span></span></a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <ul><li><a href="../../">홈</a></li><li><a href="../../about/">소개</a></li><li><a href="../../privacy/">개인정보처리방침</a></li><li><a href="../../contact/">문의</a></li></ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<article>
+  <header class="post-header">
+    <nav class="breadcrumb" aria-label="위치">
+      <ol>
+        <li><a href="../../">홈</a></li>
+        <li><a href="../../#cat-ops">GitHub·운영</a></li>
+        <li aria-current="page">Cloudflare 도메인·GitHub Pages·Email Routing 연결</li>
+      </ol>
+    </nav>
+    <p class="post-meta" style="margin-bottom:12px;"><span class="badge badge-ops">GitHub·운영</span></p>
+    <h1>Cloudflare Registrar 도메인 + GitHub Pages + Email Routing 연결 실전 기록</h1>
+    <p class="post-meta">
+      <span>글 JinuLab 운영자</span>
+      <time datetime="2026-12-29">2026. 12. 29</time>
+      
+      <span>약 16분 읽기</span>
+    </p>
+  </header>
+
+  <div class="post-main">
+    
+    <aside class="ad-slot" aria-hidden="true" data-ad-position="article-top"><!-- AdSense 광고 단위 자리 (article-top). 애드센스 승인 후 이 주석을 지우고 광고 코드를 넣습니다. --></aside>
+    <nav class="toc" aria-label="목차"><p class="toc-title">목차</p><ol><li><a href="#sec-1">1. 도메인 후보 고르기와 Cloudflare Registrar 등록</a></li><li><a href="#sec-2">2. 순서: GitHub Pages 커스텀 도메인을 먼저, DNS는 나중에</a></li><li><a href="#sec-3">3. Cloudflare DNS 레코드: A 4개와 CNAME www</a></li><li><a href="#sec-4">4. 연결 확인과 HTTPS·www 301 리디렉트</a></li><li><a href="#sec-5">5. 문의 메일을 위한 Cloudflare Email Routing</a><ol><li><a href="#sec-5-1">① 수신 목적지 주소 등록</a></li><li><a href="#sec-5-2">② 라우팅 규칙 만들기</a></li><li><a href="#sec-5-3">③ MX 3개 · DKIM TXT · SPF TXT, 총 5건 추가</a></li></ol></li><li><a href="#sec-6">6. 도메인 연결 후 이어서 한 일</a></li><li><a href="#sec-7">7. 순서대로 따라 하는 최종 체크리스트</a></li><li><a href="#sec-8">정리하며</a><ol><li><a href="#sec-8-1">참고한 공식 문서</a></li></ol></li></ol></nav>
+    <div class="post-body">
+<div class="summary">
+  <span class="summary-title">한눈에 요약</span>
+  <ul>
+    <li>2026년 12월 28일, <strong>Cloudflare Registrar</strong>에서 <code>jinulab.com</code>을 연 <strong>USD $11.17(갱신 가격 동일, 세금 별도)</strong>에 등록했다. WHOIS 개인정보 비공개와 DNSSEC는 무료로 포함된다.</li>
+    <li>순서가 중요하다. <strong>GitHub Pages에 커스텀 도메인을 먼저 등록</strong>해 <code>CNAME</code> 파일을 만든 뒤, Cloudflare DNS에 <code>A @</code> 4개와 <code>CNAME www</code>를 추가했다.</li>
+    <li>처음에는 모두 <strong>DNS only(회색 구름)</strong>로 두어 인증서 발급과 DNS 확인을 끝냈고, <code>http</code>와 <code>www</code>는 <code>https://jinulab.com/</code>으로 <strong>301 리디렉트</strong>되는 것을 확인했다.</li>
+    <li>문의 메일은 개인 메일함을 숨기고 <strong><code>contact@jinulab.com</code> 포워딩</strong>으로 받는다. 무료 <strong>Email Routing</strong>에서 라우팅 규칙을 만들고 MX 3개·DKIM TXT·SPF TXT, 총 5건의 DNS 레코드를 추가했다.</li>
+    <li>이 글의 값은 2026년 12월 28일 결제·설정 화면과 DNS 조회로 직접 확인한 내용이다. 실제 외부 발신 메일의 수신 도착 테스트는 아직 마치지 못했다.</li>
+  </ul>
+</div>
+
+<p>블로그를 이전할 때 가장 많이 미루게 되는 일이 도메인과 DNS입니다. 글은 다 썼는데 주소가 <code>사용자명.github.io/저장소</code>로 남아 있으면 검색엔진과 광고 심사, 나중에 붙일 서브도메인까지 전부 불편해집니다. 그래서 2026년 12월 28일 저녁, 도메인 등록부터 GitHub Pages 연결, HTTPS, 문의 메일 포워딩까지 한 번에 끝냈습니다.</p>
+
+<p>이 글은 “도메인을 샀으니 연결만 하면 되겠지” 하고 시작했다가 순서와 레코드에서 헛걸음하기 쉬운 지점을 실제 작업 순서대로 정리한 기록입니다. 개인 계정명이나 실제 메일 주소는 공개하지 않고, DNS 예시는 <code>사용자명.github.io</code>처럼 자리표시자로 적었습니다.</p>
+
+<h2 id="sec-1">1. 도메인 후보 고르기와 Cloudflare Registrar 등록</h2>
+
+<p>먼저 후보 도메인 여러 개를 RDAP로 조회해 등록 가능 여부를 확인했습니다. <code>jinustudio.com</code>과 <code>jinunote.com</code>은 이미 선점돼 있었고, <code>jinulab.com</code>을 포함한 몇 개는 등록할 수 있었습니다. 짧고 기억하기 쉬우며, 나중에 <code>blog.jinulab.com</code>·<code>tools.jinulab.com</code> 같은 서브도메인을 붙이기 좋은 이름이라 <code>jinulab.com</code>을 골랐습니다.</p>
+
+<p>등록 대행사는 <strong>Cloudflare Registrar</strong>를 택했습니다. 2026년 12월 28일 결제 화면 기준으로 <code>.com</code> 1년 가격은 <strong>USD $11.17(세금 별도)</strong>이었고, 갱신 가격도 같다고 안내돼 있었습니다. Cloudflare Registrar는 레지스트리 원가에 마진을 붙이지 않는 구조이고, 아래 항목이 추가 요금 없이 포함됩니다.</p>
+
+<div class="table-wrap">
+<div class="table-wrap"><table>
+  <thead>
+    <tr><th>항목</th><th>2026년 12월 28일 확인 내용</th><th>실무 메모</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>등록·갱신 가격</td><td><code>.com</code> 연 USD $11.17 (세금 별도), 갱신 동일</td><td>결제 화면의 최종 금액을 한 번 더 확인</td></tr>
+    <tr><td>WHOIS 개인정보 비공개</td><td>무료(기본 적용)</td><td>이름·메일·주소는 가려지지만, ICANN 정책상 주·국가는 공개될 수 있음</td></tr>
+    <tr><td>DNSSEC</td><td>원클릭 무료 활성화</td><td>도메인 관리 → Configuration에서 켤 수 있음</td></tr>
+    <tr><td>DNS 관리</td><td>같은 계정에서 바로 관리</td><td>Cloudflare Registrar는 Cloudflare DNS를 전제로 함</td></tr>
+    <tr><td>자동 갱신</td><td>기본 켜짐, 만료 약 30일 전부터 시도</td><td>쓰지 않을 도메인은 만료 30일 전까지 끄기</td></tr>
+  </tbody>
+</table></div>
+</div>
+
+<p>가입·로그인 인증·등록자 정보 입력·결제까지 마치면 Cloudflare 계정에 DNS 존이 자동으로 만들어집니다. 이때 자동 생성된 기본 레코드가 몇 개 있는데, 이 레코드들은 GitHub Pages용 레코드를 넣기 전에 정리해야 합니다.</p>
+
+<div class="callout callout-note">
+  <span class="callout-title">WHOIS 비공개가 완전한 익명은 아니다</span>
+  <p>Cloudflare의 무료 WHOIS 비공개는 등록자 이름·이메일·주소 같은 개인정보를 <code>Data Redacted</code>로 가려 줍니다. 다만 주(州)·국가 필드는 ICANN 정책 때문에 남을 수 있고, 등록 대행사에는 실제 정보가 그대로 보관됩니다. 도메인을 실제 개인 명의로 등록하되 공개 페이지만 익명으로 운영하고 싶을 때 쓰는 장치라고 생각해야 합니다.</p>
+</div>
+
+<h2 id="sec-2">2. 순서: GitHub Pages 커스텀 도메인을 먼저, DNS는 나중에</h2>
+
+<p>GitHub Pages 공식 문서는 <strong>먼저 저장소 Pages 설정에 커스텀 도메인을 저장하고, 그다음 DNS 레코드를 바꾸라</strong>고 안내합니다. 순서를 반대로 하면 다른 사람이 내 서브도메인을 선점해 사이트를 띄울 위험이 있기 때문입니다.</p>
+
+<ol>
+  <li>저장소 → <strong>Settings → Pages</strong>로 이동합니다.</li>
+  <li><strong>Custom domain</strong>에 <code>jinulab.com</code>을 입력하고 <strong>Save</strong>를 누릅니다.</li>
+  <li>GitHub이 게시 브랜치 루트에 <code>CNAME</code> 파일(<code>jinulab.com</code>)을 자동 커밋합니다. 로컬에서 작업 중이라면 이 커밋을 먼저 <code>git pull</code>로 받아 두어야 다음 빌드에서 <code>CNAME</code>이 지워지지 않습니다.</li>
+  <li>이 시점에는 DNS가 아직 없으므로 <code>DNS check unsuccessful</code>이 뜨는 것이 정상입니다.</li>
+</ol>
+
+<p><code>CNAME</code> 파일은 규칙이 까다롭습니다. 파일 이름은 반드시 대문자 <code>CNAME</code>이어야 하고, 내용에는 도메인 이름 하나만 들어갑니다. <code>https://</code>나 경로, 줄바꿈 뒤 다른 도메인을 넣으면 안 됩니다. 정적 사이트 생성기가 <code>site/</code> 폴더를 통째로 지우고 다시 만드는 구조라면 빌드 결과물에 <code>CNAME</code>이 남는지 꼭 확인하세요. 이 블로그의 빌드 스크립트는 특정 파일만 지우고 다시 쓰기 때문에 <code>CNAME</code>을 건드리지 않습니다.</p>
+
+<h2 id="sec-3">3. Cloudflare DNS 레코드: A 4개와 CNAME www</h2>
+
+<p>Cloudflare 대시보드의 <strong>DNS → Records</strong>에서 자동 생성된 기본 레코드를 지우고 아래 표처럼 추가했습니다. 값은 GitHub Pages 공식 문서에 있는 그대로입니다.</p>
+
+<div class="table-wrap">
+<div class="table-wrap"><table>
+  <thead>
+    <tr><th>Type</th><th>Name</th><th>Content</th><th>Proxy status</th><th>역할</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>A</code></td><td><code>@</code> (jinulab.com)</td><td><code>185.199.108.153</code></td><td>DNS only</td><td rowspan="4">루트 도메인을 GitHub Pages로 연결</td></tr>
+    <tr><td><code>A</code></td><td><code>@</code></td><td><code>185.199.109.153</code></td><td>DNS only</td></tr>
+    <tr><td><code>A</code></td><td><code>@</code></td><td><code>185.199.110.153</code></td><td>DNS only</td></tr>
+    <tr><td><code>A</code></td><td><code>@</code></td><td><code>185.199.111.153</code></td><td>DNS only</td></tr>
+    <tr><td><code>CNAME</code></td><td><code>www</code></td><td><code>사용자명.github.io</code></td><td>DNS only</td><td><code>www</code> 접속을 루트로 리디렉트</td></tr>
+    <tr><td><code>AAAA</code> (선택)</td><td><code>@</code></td><td><code>2606:50c0:8000::153</code> ~ <code>8003::153</code></td><td>DNS only</td><td>IPv6 지원. 이번에는 넣지 않음</td></tr>
+  </tbody>
+</table></div>
+</div>
+
+<ul>
+  <li><code>CNAME www</code>의 값은 <code>사용자명.github.io</code>까지입니다. 저장소 이름(<code>jinulab</code>)은 붙이지 않습니다. 슬래시나 <code>https://</code>도 넣지 않습니다.</li>
+  <li>처음에는 Proxy status를 <strong>DNS only(회색 구름)</strong>로 두었습니다. GitHub Pages가 도메인 확인과 HTTPS 인증서 발급을 하는 동안 Cloudflare 프록시가 끼어들면 확인이 헷갈리기 쉽기 때문입니다. 나중에 프록시를 켜고 싶다면 HTTPS가 정상 동작하는 것을 확인한 뒤, Cloudflare SSL/TLS 모드를 <strong>Full (strict)</strong>로 맞추세요.</li>
+  <li>와일드카드 레코드(<code>*.jinulab.com</code>)는 만들지 않습니다. GitHub 문서도 도메인 탈취 위험 때문에 강하게 권하지 않습니다.</li>
+</ul>
+
+<h2 id="sec-4">4. 연결 확인과 HTTPS·www 301 리디렉트</h2>
+
+<p>레코드를 저장한 뒤 DNS 전파를 확인합니다. 보통 수 분에서 1시간 안에 끝나지만 최대 24시간까지 걸릴 수 있습니다. 표준 도구는 아래와 같습니다.</p>
+
+<pre><code>dig +short jinulab.com A
+# 185.199.108.153 ~ 185.199.111.153 4개가 나와야 함
+
+dig +short www.jinulab.com CNAME
+# 사용자명.github.io.</code></pre>
+
+<p>제가 확인한 환경에는 <code>dig</code>가 없어 Cloudflare의 DNS-over-HTTPS 응답을 <code>curl</code>로 읽어 같은 내용을 확인했습니다. <code>jinulab.com</code>의 A 레코드는 네 개 IP가 모두 나왔고, <code>www.jinulab.com</code>의 CNAME은 <code>사용자명.github.io.</code>를 가리켰습니다. MX와 TXT는 아래 Email Routing 절에서 다시 확인합니다.</p>
+
+<p>DNS가 맞으면 GitHub Pages 설정 화면에 <strong>DNS check successful</strong>이 뜹니다. 그다음 같은 화면에서 <strong>Enforce HTTPS</strong>를 체크합니다. 인증서 발급까지 수십 분에서 최대 24시간이 걸릴 수 있습니다. 이 블로그는 커스텀 도메인을 루트(<code>jinulab.com</code>)로 지정했고 <code>www</code> CNAME도 함께 설정했기 때문에, GitHub Pages가 자동으로 두 주소 사이의 리디렉트를 만들어 줍니다.</p>
+
+<p>실제로 응답 헤더를 확인한 결과는 이랬습니다.</p>
+
+<div class="table-wrap">
+<div class="table-wrap"><table>
+  <thead>
+    <tr><th>요청</th><th>응답</th><th>의미</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>https://jinulab.com/</code></td><td><code>HTTP/2 200</code>, <code>server: GitHub.com</code></td><td>루트 도메인 정상 서빙</td></tr>
+    <tr><td><code>http://jinulab.com/</code></td><td><code>HTTP/1.1 301</code> → <code>Location: https://jinulab.com/</code></td><td>HTTP를 HTTPS로 301 리디렉트</td></tr>
+    <tr><td><code>https://www.jinulab.com/</code></td><td><code>HTTP/2 301</code> → <code>location: https://jinulab.com/</code></td><td>www를 루트로 301 리디렉트</td></tr>
+  </tbody>
+</table></div>
+</div>
+
+<p>여기서 포인트는 <strong>리디렉트를 Cloudflare Redirect Rules로 따로 만들지 않아도 됐다</strong>는 점입니다. GitHub Pages가 루트 도메인과 <code>www</code> 레코드가 둘 다 있을 때 자동으로 301을 걸어 줍니다. 반대로 커스텀 도메인을 <code>www.jinulab.com</code>으로 지정했다면 루트가 <code>www</code>로 리디렉트되는 반대 방향이 됩니다.</p>
+
+<div class="callout callout-warn">
+  <span class="callout-title">인증서가 안 붙을 때 확인할 것</span>
+  <p>Enforce HTTPS를 체크했는데 계속 오류가 나면 ① A 레코드 4개가 모두 있는지, ② <code>CNAME</code> 파일 내용이 <code>jinulab.com</code> 하나인지, ③ Cloudflare 프록시가 켜져 있어 인증서 발급이 막히지 않았는지, ④ DNS를 방금 바꿨다면 최대 24시간을 기다렸는지를 차례로 봅니다. 급할수록 프록시를 꺼서 DNS only로 되돌리는 편이 문제를 단순하게 만듭니다.</p>
+</div>
+
+<h2 id="sec-5">5. 문의 메일을 위한 Cloudflare Email Routing</h2>
+
+<p>공개 페이지에는 문의 메일 주소를 하나만 노출하고, 실제 수신은 평소 쓰는 개인 메일함으로 받고 싶었습니다. 이때 쓸 수 있는 것이 Cloudflare <strong>Email Routing</strong>입니다. 도메인에 들어온 메일을 지정한 주소로 전달해 주는 무료 기능으로, 제 경우 <code>contact@jinulab.com</code>으로 온 메일을 개인 메일함으로 보내도록 설정했습니다.</p>
+
+<h3 id="sec-5-1">① 수신 목적지 주소 등록</h3>
+
+<p>Cloudflare 대시보드에서 <strong>Email Routing → Destination addresses</strong>로 들어가 개인 메일 주소를 추가합니다. 일반적으로는 그 주소로 확인 메일이 가고 링크를 눌러 인증해야 합니다. 제 경우 Cloudflare 계정 이메일과 같은 주소여서 별도 링크를 누르지 않아도 목록에 곧바로 <strong>Verified</strong>로 표시됐습니다. 다른 주소를 쓴다면 메일함에서 인증 링크를 먼저 눌러야 합니다.</p>
+
+<h3 id="sec-5-2">② 라우팅 규칙 만들기</h3>
+
+<p><strong>Email Routing → Routing rules → Create address</strong>에서 아래처럼 입력했습니다.</p>
+
+<div class="table-wrap">
+<div class="table-wrap"><table>
+  <thead>
+    <tr><th>항목</th><th>설정값</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Custom address</td><td><code>contact@jinulab.com</code></td></tr>
+    <tr><td>Action</td><td><strong>Send to an email</strong></td></tr>
+    <tr><td>Destination</td><td>인증을 마친 개인 메일 주소</td></tr>
+    <tr><td>Catch-all</td><td><code>Drop</code> / <code>Disabled</code> 그대로 유지</td></tr>
+    <tr><td>규칙 상태</td><td><strong>Active</strong></td></tr>
+  </tbody>
+</table></div>
+</div>
+
+<p>라우팅 규칙을 만든 직후에는 <strong>Overview</strong> 탭의 Next Steps에 <strong>Fix DNS records</strong>가 남아 있을 수 있습니다. 저는 이때 처음으로 MX·DKIM·SPF 레코드가 아직 없다는 것을 알았습니다. 규칙만 만들면 끝이 아니라, 아래 5건의 레코드까지 추가해야 실제로 메일이 들어옵니다.</p>
+
+<h3 id="sec-5-3">③ MX 3개 · DKIM TXT · SPF TXT, 총 5건 추가</h3>
+
+<p>Email Routing의 DNS 설정 화면에서 누락된 레코드가 모두 <code>Missing</code>으로 표시됐고, <strong>Add missing records</strong> 버튼을 누르면 Cloudflare가 아래 5건을 자동으로 추가해 줍니다.</p>
+
+<div class="table-wrap">
+<div class="table-wrap"><table>
+  <thead>
+    <tr><th>종류</th><th>Name</th><th>Content / 우선순위</th><th>추가 후 상태</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>MX</td><td><code>jinulab.com</code></td><td>우선순위 28 · <code>route1.mx.cloudflare.net</code></td><td>Locked</td></tr>
+    <tr><td>MX</td><td><code>jinulab.com</code></td><td>우선순위 79 · <code>route2.mx.cloudflare.net</code></td><td>Locked</td></tr>
+    <tr><td>MX</td><td><code>jinulab.com</code></td><td>우선순위 53 · <code>route3.mx.cloudflare.net</code></td><td>Locked</td></tr>
+    <tr><td>TXT (DKIM)</td><td><code>cf2024-1._domainkey</code></td><td><code>v=DKIM1; h=sha256; k=rsa; p=...</code></td><td>Locked</td></tr>
+    <tr><td>TXT (SPF)</td><td><code>jinulab.com</code></td><td><code>v=spf1 include:_spf.mx.cloudflare.net ~all</code></td><td>Unlocked</td></tr>
+  </tbody>
+</table></div>
+</div>
+
+<p>MX 우선순위는 Cloudflare가 자동으로 배정합니다. 제 존에서는 28·79·53이었고, 도메인마다 값이 다를 수 있으므로 대시보드에 표시된 값을 그대로 따르면 됩니다. DKIM 공개키(<code>p=</code> 뒤의 긴 문자열)도 Cloudflare가 만들어 주는 값을 그대로 쓰면 됩니다. 설정 후 DNS-over-HTTPS로 확인했을 때 MX 3개, DKIM TXT, SPF TXT가 모두 응답했습니다. 같은 루트에 Google Search Console용 TXT(<code>google-site-verification=...</code>)도 함께 있었는데, TXT 레코드는 목적이 다르면 여러 개가 공존해도 됩니다.</p>
+
+<div class="callout callout-warn">
+  <span class="callout-title">Email Routing에서 자주 걸리는 곳</span>
+  <ul>
+    <li><strong>기존 MX가 있으면 온보딩이 실패</strong>합니다. 다른 메일 서비스를 같이 쓰는 도메인이라면 먼저 기존 MX를 정리하거나 별도 절차를 따라야 합니다. Cloudflare는 오류 코드 <code>2008: Non-Cloudflare MX records exist</code>로 안내합니다.</li>
+    <li><strong>SPF는 도메인당 한 줄</strong>이어야 합니다. 기존에 <code>v=spf1</code> TXT가 있었다면 지우고 새로 넣지 말고, <code>include:</code>를 합쳐 한 줄로 정리해야 합니다.</li>
+    <li>Cloudflare가 추가한 MX·DKIM 레코드는 <code>Locked</code>로 잠겨 대시보드에서 바로 못 지웁니다. 수정하려면 먼저 Unlock해야 합니다.</li>
+    <li>Email Routing은 <strong>수신·전달 전용</strong>입니다. <code>contact@jinulab.com</code>으로 답장을 보내도 발신자 주소는 내가 쓰는 메일함 주소로 나갑니다. 공개 주소로 답장을 보내 자신의 개인 주소를 숨기고 싶다면, 별도의 발신 SMTP 설정이나 다른 방법이 필요합니다.</li>
+    <li>전파는 보통 5~15분, 길게는 24시간입니다. 설정 직후 화면이 <code>Missing</code>이어도 잠시 뒤 다시 확인해 보세요.</li>
+  </ul>
+</div>
+
+<p>정직하게 남겨 둘 것 하나: 제가 확인한 시점에는 수신 목적지 <strong>Verified</strong>, 라우팅 규칙 <strong>Active</strong>, MX 3건·DKIM·SPF TXT 추가 완료까지 확인했지만, 외부 메일 서비스에서 실제 테스트 메일을 보내 도착하는지까지는 아직 확인하지 못했습니다. 최종 확인은 다른 계정으로 <code>contact@jinulab.com</code>에 메일을 한 통 보내고 수신함에 도착하는지 보는 것입니다.</p>
+
+<h2 id="sec-6">6. 도메인 연결 후 이어서 한 일</h2>
+
+<p>도메인과 HTTPS가 붙은 뒤에는 검색엔진 등록을 이어서 했습니다. Google Search Console에서는 <strong>도메인 속성</strong>으로 <code>jinulab.com</code>을 추가하고 Cloudflare DNS의 TXT 레코드로 소유권을 확인한 다음, <code>https://jinulab.com/sitemap.xml</code>을 제출했습니다. 이때 발견된 페이지는 8개(홈·소개·개인정보처리방침·문의·글 4편)였습니다. 도메인 속성 등록은 루트와 모든 서브도메인을 한 번에 포괄합니다.</p>
+
+<p>이어서 Google AdSense에도 <code>jinulab.com</code>을 사이트로 추가하고, 모든 페이지의 <code>&lt;head&gt;</code>에 확인 스크립트를 한 번씩 넣었습니다. 루트의 <code>ads.txt</code>는 게시자 ID를 받은 뒤 그 ID로 채웠고, 공개 도메인에서 파일 내용이 정확히 내려오는지 확인했습니다. 이 부분은 분량이 길어져 별도 글로 따로 정리했습니다.</p>
+
+<h2 id="sec-7">7. 순서대로 따라 하는 최종 체크리스트</h2>
+
+<ul class="checklist">
+  <li>Cloudflare Registrar에서 도메인 등록·결제 금액 확인 (2026-12-28 기준 <code>.com</code> $11.17/년)</li>
+  <li>GitHub 저장소 → Settings → Pages → Custom domain에 루트 도메인 입력·저장</li>
+  <li>GitHub이 만든 <code>CNAME</code> 파일을 로컬로 <code>git pull</code>하고, 빌드 후에도 남는지 확인</li>
+  <li>Cloudflare DNS에서 자동 생성 레코드 정리 후 <code>A @</code> 4개 추가 (처음엔 DNS only)</li>
+  <li><code>CNAME www</code> → <code>사용자명.github.io</code> 추가 (저장소 이름·프로토콜 금지)</li>
+  <li>와일드카드 레코드를 만들지 않았는지 확인</li>
+  <li><code>dig</code> 또는 DNS-over-HTTPS로 A 4개·CNAME 확인</li>
+  <li>Pages 화면에서 DNS check successful 확인 후 Enforce HTTPS 체크</li>
+  <li><code>http://</code> → <code>https://</code>, <code>www</code> → 루트가 301로 리디렉트되는지 확인</li>
+  <li>Email Routing Destination address 인증(Verified) 확인</li>
+  <li>Routing rule에 <code>contact@도메인</code> → 개인 메일 주소, Action Send to an email, Active 확인</li>
+  <li>누락된 MX 3개·DKIM TXT·SPF TXT 5건 추가 및 Locked/Unlocked 상태 확인</li>
+  <li>외부 메일 주소에서 실제 수신 테스트 1회</li>
+  <li>Search Console 도메인 속성 확인 + <code>sitemap.xml</code> 제출</li>
+  <li>AdSense 사이트 추가·확인 코드·<code>ads.txt</code> 반영은 도메인·HTTPS 연결 후에</li>
+</ul>
+
+<h2 id="sec-8">정리하며</h2>
+
+<p>도메인 연결은 어려운 작업이 아니지만, 순서를 잘못 잡으면 인증서가 안 붙거나 메일이 들어오지 않는 식으로 시간을 잡아먹습니다. 특히 ① GitHub Pages 커스텀 도메인을 DNS보다 먼저 저장하기, ② 초반에는 Cloudflare 프록시를 끄고 DNS only로 확인하기, ③ Email Routing은 라우팅 규칙만이 아니라 MX·DKIM·SPF 5건까지 넣어야 끝난다는 점이 이번 작업에서 배운 핵심이었습니다.</p>
+
+<p>다음 단계는 실제 수신 테스트, Search Console 색인 확인, AdSense 심사 결과 기다리기, 그리고 필요할 때 <code>blog.jinulab.com</code> 같은 서브도메인을 같은 존에서 <code>CNAME</code> 한 줄로 붙이는 일입니다. 새 정보가 확인되면 이 글을 수정 날짜와 함께 다시 정리하겠습니다.</p>
+
+<h3 id="sec-8-1">참고한 공식 문서</h3>
+<ul class="sources">
+  <li>GitHub Docs — Managing a custom domain for your GitHub Pages site: <a href="https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site" rel="noopener" target="_blank">https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site</a></li>
+  <li>GitHub Docs — About custom domains and GitHub Pages: <a href="https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/about-custom-domains-and-github-pages" rel="noopener" target="_blank">https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/about-custom-domains-and-github-pages</a></li>
+  <li>Cloudflare Docs — Cloudflare Registrar: <a href="https://developers.cloudflare.com/registrar/about/" rel="noopener" target="_blank">https://developers.cloudflare.com/registrar/about/</a></li>
+  <li>Cloudflare Docs — Email Service: Domain configuration (Email Routing DNS records): <a href="https://developers.cloudflare.com/email-service/configuration/domains/" rel="noopener" target="_blank">https://developers.cloudflare.com/email-service/configuration/domains/</a></li>
+  <li>Cloudflare Docs — Cloudflare Email Routing (Get started): <a href="https://developers.cloudflare.com/email-routing/get-started/enable-email-routing/" rel="noopener" target="_blank">https://developers.cloudflare.com/email-routing/get-started/enable-email-routing/</a></li>
+  <li>Cloudflare Registrar — Domain Prices: <a href="https://pricing.registrar.cloudflare.com/" rel="noopener" target="_blank">https://pricing.registrar.cloudflare.com/</a></li>
+</ul>
+
+    </div>
+    <aside class="ad-slot" aria-hidden="true" data-ad-position="article-bottom"><!-- AdSense 광고 단위 자리 (article-bottom). 애드센스 승인 후 이 주석을 지우고 광고 코드를 넣습니다. --></aside>
+  </div>
+</article>
+
+<div class="post-footer">
+  <nav class="post-nav" aria-label="이전·다음 글"><a class="next" href="../github-actions-quota-and-static-blog/"><span class="nav-label">다음 글 →</span><span class="nav-title">GitHub Actions 2,000분 소진 뒤 정리한 정적 블로그 설계</span></a></nav>
+  <div class="post-cta">
+    <p><strong>이 글은 JinuLab의 기록입니다.</strong> 직접 해 보고 확인한 내용만 적습니다. 틀린 부분이나 다른 경험이 있으면 <a href="../../contact/">문의 페이지</a>나 <a href="mailto:contact@jinulab.com">contact@jinulab.com</a>로 알려 주세요.</p>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a class="brand" href="../../" aria-label="JinuLab 홈"><span class="brand-mark" aria-hidden="true">J</span><span><span class="brand-name">JinuLab</span><span class="brand-sub">jinulab.com</span></span></a>
+      <p>직접 해 본 과정과 확인된 규격만 기록하는 개인 블로그입니다.</p>
+    </div>
+    <div class="footer-col">
+      <h2>페이지</h2>
+      <ul>
+        <li><a href="../../">홈</a></li>
+        <li><a href="../../about/">소개</a></li>
+        <li><a href="../../#posts">글 목록</a></li>
+        <li><a href="../../privacy/">개인정보처리방침</a></li>
+        <li><a href="../../contact/">문의</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h2>연결</h2>
+      <ul>
+        <li><a href="mailto:contact@jinulab.com">contact@jinulab.com</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2026 JinuLab. 직접 확인한 내용만 씁니다.</span>
+    <span>문의: <a href="mailto:contact@jinulab.com">contact@jinulab.com</a></span>
+  </div>
+</footer>
+</body>
+</html>
